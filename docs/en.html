@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apex Dispatch · The strictest rules for your agent</title>
-<meta name="description" content="The model you picked answers. One to four models from other vendors take a look first, depending on how hard the message is. Every message, by itself. Full power with Magpie.">
+<meta name="description" content="The strictest agent constraints, in plain AGENTS.md. No extra Apex app: keep one focused primary agent, verify the work, and optionally add Magpie-powered model reviews.">
 <meta name="theme-color" content="#030405"><meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
 <link rel="alternate" hreflang="en" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
 <link rel="alternate" hreflang="ko" href="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
 <link rel="alternate" hreflang="x-default" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="Apex Dispatch · The strictest rules for your agent"><meta property="og:description" content="The model you picked answers. One to four models from other vendors take a look first, depending on how hard the message is. Every message, by itself. Full power with Magpie."><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="Apex Dispatch · The strictest rules for your agent"><meta property="og:description" content="The strictest agent constraints, in plain AGENTS.md. No extra Apex app: keep one focused primary agent, verify the work, and optionally add Magpie-powered model reviews."><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="geist-700.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--tier)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a>
-<nav><a href="#rules">Rules</a><a href="#save">Compute</a><a href="#magpie">Magpie</a><a href="#paste">One prompt</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a></nav>
+<nav><a href="#rules">Rules</a><a href="#markdown">AGENTS.md</a><a href="#save">Compute</a><a href="#magpie">Magpie</a><a href="#paste">Setup prompt</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a></nav>
 <div class="langs" role="group" aria-label="Language"><a lang="zh-CN" hreflang="zh-CN" href="./">中文</a><a lang="en" hreflang="en" href="en.html" aria-current="page">EN</a><a lang="ko" hreflang="ko" href="ko.html">한국어</a></div>
 </header>
 <main id="main">
@@ -29,7 +29,7 @@
 <div class="stage"><img src="poster.webp" alt="A metal letter A with glowing spheres closing in from around it" width="1600" height="900" fetchpriority="high"><canvas id="stage" aria-hidden="true"></canvas></div>
 <div class="copy">
 <h1><span>Your model answers.</span> <span>Others check.</span></h1>
-<p>Apex Dispatch gives agents the strictest rules around. It grades every message, then asks one to four models from other vendors to take a look. It starts by itself, and the main model is always the one you picked.</p>
+<p>Apex Dispatch gives agents the strictest rules around. No extra Apex app is needed: put the rules in a project <code>AGENTS.md</code> read by your existing client, and one focused agent can plan, work, and verify with your chosen model. Keep routine work single-agent; add Magpie-powered reviews only when you need them.</p>
 <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a><button class="btn two" data-copy="Copied. Send it to your agent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy the setup prompt</span></button></div>
 <small>Windows x64 · 3.0 · 102 MiB · Magpie included</small>
 </div>
@@ -53,6 +53,41 @@
 <div class="head wide"><h2><span>The strictest rules.</span> <span>Just six.</span></h2><p>They live in each client's own rules and hooks. You talk as usual, the agent follows them.</p></div>
 <ol><li><h3>Your model decides.</h3><p>Whoever you picked in the client owns the answer. The program never swaps it or touches your global default.</p></li><li><h3>Say what done means.</h3><p>Except for small talk, the agent writes one line on what counts as done before it starts. It runs what a command can prove and marks the rest &quot;not verified&quot;.</p></li><li><h3>Ask by difficulty.</h3><p>One vendor for small talk, two for daily work, three for hard problems, four for releases and security. One vendor, one voice.</p></li><li><h3>Other answers are only advice.</h3><p>Verify first, never count votes. A yes from another model is not a yes from you.</p></li><li><h3>Secrets stay home.</h3><p>What leaves is one rewritten question. Your words, files, paths and keys stay on your computer.</p></li><li><h3>Name who took part.</h3><p>Every answer ends with the models that helped. If nobody came back, it says so.</p></li></ol>
 <p class="fine">Rules and hooks govern the steps of the work. File permissions and command approval stay with your client.</p>
+</section>
+
+<section id="markdown">
+<div class="head"><h2><span>One AGENTS.md.</span><span>One agent, well guided.</span></h2><p>No extra Apex client to install. Put the rules in your project and let an existing client that reads <code>AGENTS.md</code> follow the same objectives, boundaries, and acceptance checks.</p></div>
+<div class="md-cards">
+<article><span class="md-index">01 · MARKDOWN</span><h3>Visible. Editable. Versioned.</h3><p>Plain text sets the primary model, definition of done, boundaries, and checks. Keep it with the project so the rules can be reviewed and tracked like code.</p></article>
+<article><span class="md-index">02 · ONE AGENT</span><h3>One agent can work efficiently.</h3><p>One primary agent owns the plan, changes, and delivery. Start with the necessary work, then verify it. The default instruction requests no extra reviews for routine tasks, aiming to avoid needless calls, waits, and coordination.</p></article>
+<article><span class="md-index">03 · OPTIONAL MAGPIE</span><h3>Bring in reviews when needed.</h3><p>With Magpie and a compatible client, request opinions from available models for harder work. Screenshots, images, audio, and video can follow the same objectives and checks for richer context—when your selected model and client or Magpie route support those inputs.</p></article>
+</div>
+<div class="md-example"><div class="md-example-head"><div><span class="md-index">EXAMPLE · PROJECT AGENTS.MD</span><h3>Solo by default. Reviews for hard tasks.</h3></div><p>An editable instruction example, not an orchestration program.</p></div>
+<pre id="md-config" tabindex="0"># Apex Dispatch · project rules
+
+## Default: one primary agent
+- Keep the model selected in my client as the primary model.
+- One primary agent owns the task, project edits, verification, and final answer.
+- For routine work, do not start extra agents or request extra model calls.
+- Before non-trivial work, state what done means; verify what can be checked.
+- Mark anything not actually checked as “not verified”.
+
+## Optional review budget
+- Only when I ask for review or the task warrants it, use these available routes:
+  - GPT-6.3: up to 2 review passes
+  - Grok: up to 1 review pass
+  - Opus 5.6: at most 1 review pass per task
+- Treat the two GPT-6.3 passes as one provider, not two independent votes.
+- If a route is unavailable or fails, report it; do not silently substitute or retry.
+- Reviewers give advice only. The primary agent checks evidence and owns fixes.
+
+## Boundaries
+- Do not change my primary model, grant permissions, or expose secrets.
+- Report which reviews were requested, completed, or unavailable.
+- These instructions do not themselves call models, enforce hard limits,
+  filter private data, or override client permissions.</pre>
+<div class="foot"><button class="btn" data-copy="AGENTS.md example copied" data-copy-target="#md-config"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy AGENTS.md example</span></button></div>
+<p class="md-caveat">Markdown can provide the same working principles, but it does not call other models or hard-enforce call counts, privacy filtering, or file permissions. Actual execution, availability, and authorization depend on the client and Magpie. Two GPT-6.3 reviews still count as one vendor.</p></div>
 </section>
 
 <section id="round">

@@ -23,7 +23,8 @@ $('#motion').addEventListener('click',e=>{const b=e.currentTarget,on=scene.toggl
 // copy the one prompt
 const prompt=$('#prompt').textContent;
 $$('[data-copy]').forEach(b=>{const label=b.querySelector('span'),old=label.textContent;b.addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(prompt)}catch{const r=document.createRange();r.selectNodeContents($('#prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);if(!document.execCommand('copy')){$('#paste').scrollIntoView();return}s.removeAllRanges()}
+ const target=(b.dataset.copyTarget?$(b.dataset.copyTarget):null)||$('#prompt'),text=target.textContent;
+ try{await navigator.clipboard.writeText(text)}catch{const r=document.createRange();r.selectNodeContents(target);const s=getSelection();s.removeAllRanges();s.addRange(r);if(!document.execCommand('copy')){target.scrollIntoView();return}s.removeAllRanges()}
  label.textContent=b.dataset.copy;b.classList.add('ok');setTimeout(()=>{label.textContent=old;b.classList.remove('ok')},2600)})});
 
 // calls for a hundred messages

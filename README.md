@@ -6,7 +6,7 @@
 
 **最强的 Agent 约束。** 你在客户端里选了哪个模型，就由它作答。极限调度先给每条消息分难度，再请 1 到 4 家别的模型看一眼。装好以后自动触发，不用再设置。
 
-**[↓ 下载 Windows 版 3.0.0](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.0/Apex-Dispatch-3.0.0-Windows-x64.zip)** · [官网](https://j0912hq7-labs.github.io/Apex-Dispatch/) · [一键指令](https://j0912hq7-labs.github.io/Apex-Dispatch/#paste)
+**[↓ 下载 Windows 版 3.0.1](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip)** · [官网](https://j0912hq7-labs.github.io/Apex-Dispatch/) · [一键指令](https://j0912hq7-labs.github.io/Apex-Dispatch/#paste)
 
 [![你的模型作答，别家模型把关。](docs/cover.png)](https://j0912hq7-labs.github.io/Apex-Dispatch/)
 
@@ -85,5 +85,6 @@ Gemini CLI 的个人 Google 账号登录已被 Google 停用，请改用 Antigra
 - 它约束的是做事的步骤。文件权限和命令审批仍由你的客户端控制。
 - 本机检查能拦下常见写法的密钥和密码，不保证认出所有写法。真正的秘密不要写进对话。
 - 别家的回答会经过各家自己的服务，订阅的超额规则由各家决定。
+- OpenAI 会拒绝 Codex 使用某些平台密钥。路由组里的 GPT 因此改走 ChatGPT 订阅，订阅里没有的型号只对 Codex 停用。
 
 [版本说明和校验值](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases) · [使用反馈](https://github.com/j0912hq7-Labs/Apex-Dispatch/issues) · [作品集](https://j0912hq7-labs.github.io/j0912hq7-Labs/) · [来源与许可](NOTICE.md)

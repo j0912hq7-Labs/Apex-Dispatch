@@ -6,7 +6,7 @@
 
 **The strictest rules for your agent.** Whichever model you picked in your client gives the answer. Apex Dispatch grades every message first, then asks one to four models from other vendors to take a look. Once installed it starts by itself.
 
-**[↓ Download for Windows 3.0.0](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.0/Apex-Dispatch-3.0.0-Windows-x64.zip)** · [Website](https://j0912hq7-labs.github.io/Apex-Dispatch/en.html) · [One prompt](https://j0912hq7-labs.github.io/Apex-Dispatch/en.html#paste)
+**[↓ Download for Windows 3.0.1](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip)** · [Website](https://j0912hq7-labs.github.io/Apex-Dispatch/en.html) · [One prompt](https://j0912hq7-labs.github.io/Apex-Dispatch/en.html#paste)
 
 [![Your model answers. Others check.](docs/cover.png)](https://j0912hq7-labs.github.io/Apex-Dispatch/en.html)
 
@@ -85,5 +85,6 @@ Google has switched off personal Google account sign-in for Gemini CLI. Use Anti
 - It governs the steps of the work. File permissions and command approval stay with your client.
 - The local check catches common ways of writing keys and passwords, not every one. Keep real secrets out of the chat.
 - Other answers come from each vendor's own service. Each vendor sets its rules for going over a plan.
+- OpenAI refuses some platform API keys when Codex uses them. GPT in a routing group therefore goes through your ChatGPT sign-in, and a model missing there is paused for Codex only.
 
 [Release notes and checksum](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases) · [Feedback](https://github.com/j0912hq7-Labs/Apex-Dispatch/issues) · [Portfolio](https://j0912hq7-labs.github.io/j0912hq7-Labs/en.html) · [Sources and licences](NOTICE.md)

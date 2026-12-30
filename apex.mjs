@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 极限调度 · Apex Dispatch 3.0.0
+// 极限调度 · Apex Dispatch 3.0.1
 // One file, no dependencies, Node 18+ on Windows, macOS and Linux.
 //
 // Your client keeps the model you picked. For every message you send, the model grades the job
@@ -20,7 +20,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const VERSION = '3.0.0';
+export const VERSION = '3.0.1';
 const SELF = fileURLToPath(import.meta.url);
 const WIN = process.platform === 'win32';
 const home = () => process.env.APEX_USER_HOME || os.homedir();

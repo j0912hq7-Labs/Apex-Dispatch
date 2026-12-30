@@ -1,5 +1,4 @@
-/* Apex Dispatch | the A is the model you picked. Up to four other models come in to look, as many as the message needs.
- * No engine, textures, analytics or remote assets. The poster stays if WebGL is unavailable. */
+/* Layered metal A. A static render is used when WebGL 2 is unavailable. */
 export function stage(canvas,{onReady}={}){
 const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:/[?&]still/.test(location.search)});
 if(!gl)return null;
@@ -7,15 +6,14 @@ const FLOOR='-1.13';
 const vert=`#version 300 es
 precision highp float;
 layout(location=0)in vec3 pos;layout(location=1)in vec3 normal;layout(location=2)in vec3 spec;
-uniform vec3 pose;uniform float aspect,zoom,mirror;uniform vec2 shift;uniform vec4 orb[4];
+uniform vec3 pose;uniform float aspect,zoom,mirror;uniform vec2 shift;
 out vec3 N;out vec3 P;out vec3 local;out vec3 A;
 mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
 void main(){
  vec3 v;A=spec;local=pos;
- if(spec.y>9.5){vec4 o=orb[int(spec.y-9.5)];v=o.xyz+pos*o.w;N=normal;}
- else{
+ {
   mat3 rot=rz(-0.025+pose.x*.095)*rx(pose.y)*ry(pose.x);
   vec3 p=pos;p.z+=spec.x*(.201+pose.z*.186);p.x+=spec.x*.013;p.y+=.025+pose.z*spec.x*.045;
   if(spec.y>1.5)p.z+=.18*pose.z;
@@ -28,7 +26,7 @@ void main(){
 }`;
 const head=`#version 300 es
 precision highp float;
-uniform float sec,lamp,mirror;uniform vec3 tint;uniform vec4 orb[4];uniform vec3 orbC[4];uniform float orbI[4];
+uniform float sec,lamp,mirror;uniform vec3 tint;
 out vec4 color;
 float sq(float a){return a*a;}
 float band(float a,float b,float w){return exp(-sq((a-b)/w));}
@@ -54,13 +52,6 @@ vec3 soft(vec3 c){float b=max(c.r,max(c.g,c.b));if(b>.7)c*=(.7+.3*(1.-exp(-(b-.7
 `;
 const frag=head+`in vec3 N;in vec3 P;in vec3 local;in vec3 A;
 void main(){
- if(A.y>9.5){
-  int i=int(A.y-9.5);vec3 v0=normalize(vec3(0.,0.,6.8)-P),n0=normalize(N);
-  float up=max(0.,dot(n0,v0)),rim0=pow(1.-up,2.4);
-  vec3 c0=orbC[i]*(.16+.62*pow(up,2.2))+env(reflect(-v0,n0))*mix(vec3(.55),orbC[i],.45)*(.38+.6*rim0)+orbC[i]*rim0*.55;
-  float a0=mirror>.5?.26*exp(-max(0.,(${FLOOR})-P.y)*1.9):1.;
-  color=vec4(soft(c0*orbI[i])+(hash(gl_FragCoord.xy)-.5)*.011,a0);return;
- }
  vec3 view=normalize(vec3(0.,0.,6.8)-P),n=normalize(N);
  float part=A.y,layer=A.x;
  float s=part<.5?-1.:1.;
@@ -104,44 +95,39 @@ void main(){
  float rim=pow(1.-abs(dot(view,n)),6.);
  metal+=vec3(.26,.29,.31)*rim;
 
- for(int i=0;i<4;i++){
-  vec3 l=orb[i].xyz-P;float q=dot(l,l);l/=sqrt(q);
-  float on=orbI[i]/(.32+q);
-  metal+=orbC[i]*on*(.42*max(0.,dot(n,l))+1.5*pow(max(0.,dot(normalize(r),l)),14.));
- }
  metal=soft(metal);
- float a=mirror>.5?.2*exp(-max(0.,(${FLOOR})-P.y)*1.9):1.;
+ float a=mirror>.5?.24*exp(-max(0.,(${FLOOR})-P.y)*1.9):1.;
  color=vec4(clamp(metal+vec3((hash(gl_FragCoord.xy)-.5)*.011),0.,1.),a);
 }`;
 const backV=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`;
-const backF=head+`uniform vec2 size,shift;uniform float aspect,zoom,seats;
+const backF=head+`uniform vec2 size,shift;uniform float aspect,zoom;
 void main(){
  vec2 uv=gl_FragCoord.xy/size*2.-1.-shift;
  float focal=4.47*min(1.,aspect/1.19)*zoom;
  vec3 d=vec3(uv.x*aspect/focal,uv.y/focal,-1.);
- vec3 c=vec3(.0105,.0125,.0155);
+ vec3 c=vec3(.001,.002,.004);
  float r=length(uv*vec2(aspect,1.));
- c+=tint*.052*exp(-r*r*1.05)+vec3(.012,.016,.024)*exp(-r*r*.4);
+ c+=tint*.067*exp(-r*r*2.1)+vec3(.02,.024,.035)*exp(-r*r*1.8);
  if(d.y<-.0001){
-  float t=(${FLOOR})/d.y;vec3 p=vec3(0.,0.,6.8)+d*t;
-  float away=exp(-max(0.,-p.z-.4)*.55)*exp(-max(0.,abs(p.x)-2.2)*.6);
-  float q=length(p.xz);
-  vec3 f=vec3(.010,.013,.017)+tint*.17*exp(-q*q*.85);
-  for(int i=0;i<4;i++){vec2 g=p.xz-orb[i].xz;float h=orb[i].y-(${FLOOR});f+=orbC[i]*orbI[i]*.36*exp(-dot(g,g)*2.1)/(.7+h*h);}
-  float w=fwidth(q);
-  float ring=1.-smoothstep(.0,w*1.4,abs(q-1.72)-.002);
-  float ring2=1.-smoothstep(.0,w*1.4,abs(q-1.18)-.001);
-  float dash=step(.5,fract(atan(p.z,p.x)*9.549));
-  f+=(vec3(.30,.36,.38)*ring+vec3(.14,.17,.18)*ring2*dash);
-  c=mix(c,c*.4+f,away);
+  vec3 p=vec3(0.,0.,6.8)+d*(${FLOOR}/d.y);
+  float dist=length(p.xz);
+  float spread=exp(-dist*dist*.22);
+  float wave=dist+.033*sin(3.4*p.x+.8*sec)+.018*sin(p.z*5.+p.x);
+  float swell=.23*sin(wave*19.-sec*1.3)+.09*cos(wave*32.+sec*.57);
+  vec3 n=normalize(vec3(p.x*swell*spread,1.,p.z*swell*spread));
+  vec3 v=reflect(normalize(d),n);
+  float horizon=smoothstep(.47,.85,-d.y*focal);
+  float stripLight=band(v.y,.4,.047)*band(p.z,.37,1.85);
+  vec3 pool=(env(v)*.24+tint*(stripLight*.38+band(dist,.85,.32)*.31))*spread;
+  c+=pool*horizon;
  }
- c+=(hash(gl_FragCoord.xy+fract(sec)*61.)-.5)*.012;
+ c+=(hash(gl_FragCoord.xy)-.5)*.012;
  color=vec4(max(c,0.),1.);
 }`;
 function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
 function program(v,f){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
- const u={};for(const k of ['pose','aspect','zoom','mirror','shift','sec','tint','lamp','size','orb[0]','orbC[0]','orbI[0]'])u[k.replace('[0]','')]=gl.getUniformLocation(p,k);return {p,u}}
+ const u={};for(const k of ['pose','aspect','zoom','mirror','shift','sec','tint','lamp','size'])u[k]=gl.getUniformLocation(p,k);return {p,u}}
 const solid=program(vert,frag),back=program(backV,backF);
 const buf=[];
 const outline=[
@@ -186,18 +172,15 @@ function build(poly,part,layer){
  }
 }
 for(let i=-2;i<=2;i++)outline.forEach((p,k)=>build(p,k,i));
-for(let i=0;i<4;i++){const R=20,S=36,at=(a,b)=>{const y=Math.cos(a),r=Math.sin(a);const x=r*Math.cos(b),z=r*Math.sin(b);return [x,y,z,x,y,z,0,10+i,1]};
- for(let a=0;a<R;a++)for(let b=0;b<S;b++){const A0=Math.PI*a/R,A1=Math.PI*(a+1)/R,B0=2*Math.PI*b/S,B1=2*Math.PI*(b+1)/S;const p=at(A0,B0),q=at(A1,B0),r=at(A1,B1),s=at(A0,B1);buf.push(...p,...r,...q,...p,...s,...r)}}
 const vao=gl.createVertexArray(),empty=gl.createVertexArray();gl.bindVertexArray(vao);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(buf),gl.STATIC_DRAW);
 for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12)}
 const count=buf.length/9;
 gl.enable(gl.CULL_FACE);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-const SEATS=[[.40,1.,.74],[.36,.62,1.],[1.,.66,.26],[1.,.36,.56]];
-const TINT={S:[.40,1.,.77],M:[.42,.72,1.],L:[1.,.68,.32],XL:[1.,.36,.44]};
+const TINT={copper:[1.,.48,.16],silver:[.83,.90,1.],blue:[.34,.54,1.]};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let auto=!reduced.matches,visible=true,t=2.2,delta=0,yaw=-.515,pitch=-.207,ux=0,uy=0,spread=0,open=0,drag=false,ox=0,prev=0,job=0,ready=false,flash=0,seats=1;
-let tint=[...TINT.S],aim=[...TINT.S];const on=[0,0,0,0],vel=[0,0,0,0];
+let auto=!reduced.matches,visible=true,t=2.2,delta=0,yaw=-.515,pitch=-.207,ux=0,uy=0,spread=0,open=0,drag=false,ox=0,prev=0,job=0,ready=false,flash=0;
+let tint=[...TINT.copper],aim=[...tint];
 const css=k=>parseFloat(getComputedStyle(canvas).getPropertyValue(k))||0;let place={x:0,y:0,z:1};
 function measure(){place={x:css('--sx'),y:css('--sy'),z:css('--sz')||1};schedule()}
 function schedule(){if(!job&&visible&&!document.hidden)job=requestAnimationFrame(tick)}
@@ -210,25 +193,19 @@ function draw(ms){
  const turn=-.5+delta+ux*.2+Math.sin(t*.5)*.11,nod=-.2-uy*.11+Math.sin(t*.7)*.06,k=reduced.matches?1:1-Math.exp(-dt*8);
  yaw+=(turn-yaw)*k;pitch+=(nod-pitch)*k;spread+=(open-spread)*k*.7;flash*=Math.exp(-dt*3.2);
  tint=tint.map((v,i)=>v+(aim[i]-v)*k*.6);
- let busy=false;const O=new Float32Array(16),I=new Float32Array(4);
- for(let i=0;i<4;i++){const goal=i<seats?1:0;
-  if(reduced.matches){on[i]=goal;vel[i]=0}else{vel[i]+=((goal-on[i])*46-vel[i]*9.5)*dt;on[i]+=vel[i]*dt;if(Math.abs(goal-on[i])+Math.abs(vel[i])>.002)busy=true}
-  // each seat sways around its own place, so nobody drifts under the headline or behind the A
-  const w=Math.max(0,on[i]),far=1-Math.min(1,w),a=[2.32,.12,3.62,1.02][i]+Math.sin(t*.42+i*1.7)*.2,R=[1.42,1.44,1.36,1.5][i]+far*1.5;
-  O.set([Math.cos(a)*R,[-.5,.34,.74,-.62][i]+.13*Math.sin(t*.62+i*2.1)-far*1.1,Math.sin(a)*R,[.17,.165,.18,.15][i]*w],i*4);I[i]=Math.min(1.2,w)}
  const lit=tint.map(v=>Math.min(1.5,v*(1+flash*.7)));
- const send=({p,u})=>{gl.useProgram(p);gl.uniform1f(u.aspect,W/H);gl.uniform1f(u.zoom,place.z);gl.uniform2f(u.shift,place.x,place.y);gl.uniform1f(u.sec,t);gl.uniform1f(u.lamp,ux);gl.uniform3fv(u.tint,lit);gl.uniform4fv(u.orb,O);gl.uniform1fv(u.orbI,I);gl.uniform3fv(u.orbC,SEATS.flat());if(u.pose)gl.uniform3f(u.pose,yaw,pitch,spread);if(u.size)gl.uniform2f(u.size,W,H)};
+ const send=({p,u})=>{gl.useProgram(p);gl.uniform1f(u.aspect,W/H);gl.uniform1f(u.zoom,place.z);gl.uniform2f(u.shift,place.x,place.y);gl.uniform1f(u.sec,t);gl.uniform1f(u.lamp,ux);gl.uniform3fv(u.tint,lit);if(u.pose)gl.uniform3f(u.pose,yaw,pitch,spread);if(u.size)gl.uniform2f(u.size,W,H)};
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.frontFace(gl.CCW);gl.bindVertexArray(empty);send(back);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(vao);send(solid);
  gl.enable(gl.BLEND);gl.frontFace(gl.CW);gl.uniform1f(solid.u.mirror,1);gl.drawArrays(gl.TRIANGLES,0,count);
  gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);gl.frontFace(gl.CCW);gl.uniform1f(solid.u.mirror,0);gl.drawArrays(gl.TRIANGLES,0,count);
  if(!ready){ready=true;onReady?.()}
- return auto||busy||flash>.01||Math.abs(spread-open)+Math.abs(turn-yaw)+Math.abs(nod-pitch)+Math.abs(tint[0]-aim[0])+Math.abs(tint[1]-aim[1])>.002;
+ return auto||flash>.01||Math.abs(spread-open)+Math.abs(turn-yaw)+Math.abs(nod-pitch)+Math.abs(tint[0]-aim[0])+Math.abs(tint[1]-aim[1])+Math.abs(tint[2]-aim[2])>.002;
 }
 function tick(ms){job=0;if(visible&&!document.hidden&&draw(ms))schedule()}
 canvas.addEventListener('pointermove',e=>{
  if(drag){delta+=Math.max(-55,Math.min(55,e.clientX-ox))*.008;ox=e.clientX}
- else if(e.pointerType==='mouse'){const b=canvas.getBoundingClientRect();ux=((e.clientX-b.left)/b.width-.5)*2;uy=((e.clientY-b.top)/b.height-.5)*2}
+ else if(auto&&e.pointerType==='mouse'){const b=canvas.getBoundingClientRect();ux=((e.clientX-b.left)/b.width-.5)*2;uy=((e.clientY-b.top)/b.height-.5)*2}
  schedule()});
 canvas.addEventListener('pointerleave',()=>{if(!drag){ux=uy=0;schedule()}});
 canvas.addEventListener('pointerdown',e=>{if(e.button)return;ox=e.clientX;drag=true;canvas.setPointerCapture(e.pointerId)});
@@ -238,8 +215,9 @@ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}
 new ResizeObserver(measure).observe(canvas);document.addEventListener('visibilitychange',schedule);
 reduced.addEventListener('change',()=>{auto=!reduced.matches;schedule()});measure();
 return {
- grade(tier){seats={S:1,M:2,L:3,XL:4}[tier];aim=[...TINT[tier]];open={S:0,M:.12,L:.3,XL:.55}[tier];flash=1;schedule()},
+ finish(name){if(!TINT[name])return;aim=[...TINT[name]];if(!reduced.matches)flash=.45;schedule()},
+ unfold(expanded){open=expanded?.92:0;schedule()},
  get playing(){return auto},
  toggle(){auto=!auto;schedule();return auto},
- still(time,o={}){auto=false;t=time;if(o.open!=null)open=o.open;if(o.turn!=null)delta=o.turn;if(o.tint)aim=o.tint;if(o.seats!=null)seats=o.seats;if(o.nod!=null)uy=o.nod;for(let i=0;i<4;i++){on[i]=i<seats?1:0;vel[i]=0}spread=open;tint=[...aim];flash=0;for(let i=0;i<60;i++){prev=0;draw(50)}}
+ still(time,o={}){auto=false;t=time;if(o.open!=null)open=o.open;if(o.turn!=null)delta=o.turn;if(o.tint)aim=o.tint;if(o.nod!=null)uy=o.nod;spread=open;tint=[...aim];flash=0;for(let i=0;i<60;i++){prev=0;draw(50)}}
 };}

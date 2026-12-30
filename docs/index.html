@@ -3,137 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>极限调度 Apex Dispatch · 最强的 Agent 约束</title>
-<meta name="description" content="最强的 Agent 约束：无需另装 Apex 客户端，把规则写进 AGENTS.md，让一个 Agent 用你选的模型专注完成并验证。按需配合 Magpie，请 GPT-6.3、Grok 或 Opus 复核。">
-<meta name="theme-color" content="#030405"><meta name="color-scheme" content="dark">
+<title>极限调度 Apex Dispatch · 一个模型，一个 Agent</title>
+<meta name="description" content="把规则写进 AGENTS.md，让一个 Agent 从执行到验证，减少重复调用。无需另装 Apex 客户端。需要多模型复核时，再配合 Magpie。">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
 <link rel="alternate" hreflang="zh-CN" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
 <link rel="alternate" hreflang="en" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
 <link rel="alternate" hreflang="ko" href="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
 <link rel="alternate" hreflang="x-default" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="极限调度 Apex Dispatch · 最强的 Agent 约束"><meta property="og:description" content="最强的 Agent 约束：无需另装 Apex 客户端，把规则写进 AGENTS.md，让一个 Agent 用你选的模型专注完成并验证。按需配合 Magpie，请 GPT-6.3、Grok 或 Opus 复核。"><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="极限调度 Apex Dispatch · 一个模型，一个 Agent"><meta property="og:description" content="把规则写进 AGENTS.md，让一个 Agent 从执行到验证，减少重复调用。无需另装 Apex 客户端。需要多模型复核时，再配合 Magpie。"><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover-studio.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg?v=copper" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="zh-700.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261230-1">
-<script type="module" src="site.js?v=20261230-1"></script>
+<link rel="stylesheet" href="style.css?v=20261230-studio">
+<script type="module" src="site.js?v=20261230-studio"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header>
-<a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--tier)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a>
-<nav><a href="#rules">约束</a><a href="#markdown">AGENTS.md</a><a href="#save">省算力</a><a href="#magpie">Magpie</a><a href="#paste">安装指令</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a></nav>
-<div class="langs" role="group" aria-label="语言"><a lang="zh-CN" hreflang="zh-CN" href="./" aria-current="page">中文</a><a lang="en" hreflang="en" href="en.html">EN</a><a lang="ko" hreflang="ko" href="ko.html">한국어</a></div>
+  <div class="wrap topbar">
+    <a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--copper)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a>
+    <nav>
+      <a href="#markdown">AGENTS.md</a>
+      <a href="#budget">复核示例</a>
+      <a href="#save">省算力</a>
+      <a href="#magpie">Magpie</a>
+      <a href="#rules">工作原则</a>
+      <a href="#paste">安装</a>
+    </nav>
+    <a class="git" href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="langs" role="group" aria-label="语言"><a lang="zh-CN" hreflang="zh-CN" href="./" aria-current="page">中文</a><a lang="en" hreflang="en" href="en.html">EN</a><a lang="ko" hreflang="ko" href="ko.html">한국어</a></div>
+  </div>
 </header>
 <main id="main">
-<section class="hero">
-<div class="stage"><img src="poster.webp" alt="金属质感的 A 立在中央，几颗发光的球从四周靠近" width="1600" height="900" fetchpriority="high"><canvas id="stage" aria-hidden="true"></canvas></div>
-<div class="copy">
-<h1><span>你的模型作答，</span> <span>别家模型把关。</span></h1>
-<p>极限调度是最强的 Agent 约束。无需另装 Apex 客户端：把规则放进会读取它的项目 <code>AGENTS.md</code>，一个 Agent 也能按目标专注执行、验证交付。日常不额外开模型；想要复核，再配合 Magpie 调用你能用的模型。</p>
-<div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a><button class="btn two" data-copy="已复制，发给你的智能体"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制一键指令</span></button></div>
-<small>Windows x64 · 3.0 · 102 MiB · 内含 Magpie</small>
-</div>
-<div class="say">
-<label for="line">说一句试试</label>
+  <section class="wrap hero">
+    <div class="intro">
+      <p class="eyebrow"><span>极限调度</span>v3.0.1</p>
+      <h1><span>一个模型，</span> <span>一个 Agent。</span></h1>
+      <p class="lede">只要现有工具能读取 <strong>AGENTS.md</strong>，就无需另装 Apex。写清任务目标和验收标准，让你选的模型完成工作并验证结果。</p>
+      <div class="go">
+        <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>获取 AGENTS.md</a>
+        <a class="btn ghost" href="#magpie">Magpie 满配 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </div>
+      <p class="hint">减少重复调用，把算力留给难题。</p>
+    </div>
+    <figure class="sculpture">
+      <div class="stage">
+        <img src="poster.webp?v=copper" alt="银色金属 A 悬在湖面，铜色夹层映在涟漪里" width="1600" height="1000" fetchpriority="high">
+        <canvas id="stage" aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="controls">
+        <div role="group" aria-label="模型材质">
+          <button type="button" aria-pressed="true" data-finish="copper"><i></i>暖铜</button>
+          <button type="button" aria-pressed="false" data-finish="silver"><i></i>钛银</button>
+          <button type="button" aria-pressed="false" data-finish="blue"><i></i>深蓝</button>
+        </div>
+        <button type="button" id="unfold" data-join="合拢" data-open="拆开看" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>拆开看</span></button>
+        <button id="motion" class="motion" aria-label="暂停动画" data-pause="暂停动画" data-play="播放动画"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter split" id="markdown">
+    <div class="head">
+      <p class="eyebrow"><span>01</span>纯文本配置</p>
+      <h2><span>一份文件，</span> <span>管好一项任务。</span></h2>
+      <p>在项目根目录找到或新建 <code>AGENTS.md</code>。把示例合并到已有规则里，保留你的项目约定。再用能读取它的客户端打开项目。</p>
+      <ol class="steps">
+        <li><strong>选好主模型</strong><p>一个 Agent 负责计划、执行、检查和交付。日常任务默认不额外请求其他模型。</p></li>
+        <li><strong>把验收写具体</strong><p>例如，改完首页要检查中、英、韩三版，列出实测过的屏幕宽度。没测的写明未验证。</p></li>
+        <li><strong>需要时再复核</strong><p>遇到分歧先查证据。其他模型只提建议，主模型负责修正，权限由你和客户端控制。</p></li>
+      </ol>
+    </div>
+    <div class="editor">
+      <div class="filename"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg> AGENTS.md</div>
+      <pre id="md-config" tabindex="0"># 极限调度 · 项目规则
+
+## 默认使用一个 Agent
+- 保留我在客户端选择的主模型，不改全局默认值。
+- 同一个 Agent 负责计划、修改、验证和最终答复。
+- 日常任务不额外启动 Agent，也不请求其他模型复核。
+- 动手前先说明完成标准。能实测的就实测，没测的标明未验证。
+
+## 按需复核 · 每项任务的上限示例
+我要求复核或确有必要时，只使用已获授权且可用的渠道。
+- GPT-6.3 最多 2 轮
+- Grok 最多 1 轮
+- Opus 5.6 每项任务最多 1 轮
+
+GPT-6.3 复核两轮仍算一家。建议只作参考，由主模型核对证据并修正。
+渠道不可用或调用失败时报告原因，不擅自换模型或重试。
+
+## 边界
+- 不扩大权限，不泄露密钥。未获授权不得外发项目材料。
+- 说明哪些复核已请求、哪些已完成、哪些不可用。
+- 这些规则本身不会执行请求、强制限次或自动过滤隐私。</pre>
+      <div class="foot"><button type="button" class="btn" data-copy="规则已复制" data-copy-target="#md-config"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制规则</span></button><a class="btn ghost file-save" href="#md-config" download="AGENTS.md"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载示例</a></div>
+      <p class="fine">Markdown 提供工作规则。它不会自己运行、调用模型或强制限制次数。</p>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="budget">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>02</span>复核示例</p><h2><span>难题才复核。</span> <span>次数你来定。</span></h2></div>
+      <p>这是可写进项目规则的复核上限示例。日常任务可以只用主模型。安装版不会自动执行这组上限。</p>
+    </div>
+    <div class="budget-grid">
+      <div class="limit"><h3>GPT-6.3</h3><p>每项任务最多 <strong>2 轮</strong></p><p>第一轮找遗漏，第二轮复查修改</p></div>
+      <div class="limit"><h3>Grok</h3><p>每项任务最多 <strong>1 轮</strong></p><p>从另一个角度找反例</p></div>
+      <div class="limit"><h3>Opus 5.6</h3><p>每项任务最多 <strong>1 轮</strong></p><p>留给最关键的取舍</p></div>
+    </div>
+    <p class="fine">两轮 GPT-6.3 仍算一家。实际能否调用取决于客户端、接入方式和你授予的权限。某一路不可用时应如实说明。</p>
+  </section>
+
+  <section class="magpie" id="magpie">
+    <div class="wrap chapter">
+      <div class="split">
+        <div class="head">
+          <p class="eyebrow"><span>03</span>多模型复核</p>
+          <h2><span>配上 Magpie，</span> <span>按需开满。</span></h2>
+          <p>配合极限调度运行程序使用。Magpie 负责登录和本机网关，Apex 按难度选择复核方。Windows 包已内含 Magpie。</p>
+          <p>自动复核发送的是改写后的文本。需要多模态时，可在支持相应输入的客户端中，让模型对照截图检查布局，或结合音视频核对剪辑节奏。仅分享获授权的材料。</p>
+          <a class="more" href="https://github.com/yetone/magpie">了解 Magpie<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+        </div>
+        <figure class="shot"><button id="expand" aria-label="放大"><img src="manager.webp" width="1094" height="704" loading="lazy" alt="极限调度 3.0 的客户端页，列出每个客户端的主答模型和开关"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button><figcaption>Windows 管理器，演示数据</figcaption></figure>
+      </div>
+      <div class="versus"><table><thead><tr><td></td><th scope="col">运行程序 + 命令行</th><th scope="col">运行程序 + Magpie</th></tr></thead><tbody><tr><th scope="row">能请到谁</th><td data-l="运行程序 + 命令行">已经装好并登录的命令行</td><td data-l="运行程序 + Magpie">再加上在 Magpie 里登录的 GPT、Grok 等订阅</td></tr><tr><th scope="row">怎么走</th><td data-l="运行程序 + 命令行">每次启动一个命令行</td><td data-l="运行程序 + Magpie">支持的订阅走本机网关，其他渠道走命令行</td></tr><tr><th scope="row">要装什么</th><td data-l="运行程序 + 命令行">每家一个命令行</td><td data-l="运行程序 + Magpie">运行程序 + Magpie。Claude 和 Cursor 仍需各自的命令行工具。</td></tr></tbody></table>
+<p class="fine">GPT 回答闲聊类问题，经 Magpie 的中位耗时是 4.6 秒，共 23 次，作者的电脑。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="tiers">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>04</span>安装版 · 分级演示</p><h2><span>先判断难度，</span> <span>再决定请几家。</span></h2></div>
+      <p>输入一句话，或点下方示例。安装版按消息难度设定目标复核家数，实际参与情况取决于渠道是否可用。失败时可能尝试其他渠道。演示只在本机运行。</p>
+    </div>
+    <div class="say">
+      <label for="line">说一句试试</label>
 <input id="line" type="text" autocomplete="off" spellcheck="false" maxlength="400" placeholder="随便打一句话" data-samples="[&quot;你好&quot;,&quot;把这段话翻译成韩语&quot;,&quot;为什么首页有时候打不开？&quot;,&quot;上线前检查一下回滚方案&quot;]">
-<output for="line" id="grade"><span>难度</span><b id="tier">S</b><i></i><span>请</span><b id="seats">1</b><span>家</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></output>
-<p>这就是产品里的分级代码，在你的浏览器里运行，什么都不发送。</p>
-</div>
-<button id="motion" class="round" aria-label="暂停动画" data-pause="暂停动画" data-play="播放动画"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></button>
-</section>
+<output for="line" id="grade" aria-live="polite"><span>难度</span><b id="tier">S</b><i></i><span>目标</span><b id="seats">1</b><span>家</span></output>
+    </div>
+    <div class="levels">
+      <button type="button" class="tier" data-level="S" aria-pressed="false">
+        <b>S</b>
+        <strong>闲聊</strong>
+        <span>1 家</span>
+        <span class="examples">你好</span>
+        <small>中位 5.1 秒</small>
+      </button>
+      <button type="button" class="tier" data-level="M" aria-pressed="false">
+        <b>M</b>
+        <strong>日常</strong>
+        <span>2 家</span>
+        <span class="examples">把这段话翻译成韩语</span>
+        <small>中位 14.6 秒</small>
+      </button>
+      <button type="button" class="tier" data-level="L" aria-pressed="false">
+        <b>L</b>
+        <strong>难题</strong>
+        <span>3 家</span>
+        <span class="examples">为什么首页有时候打不开？</span>
+        <small>中位 46.3 秒</small>
+      </button>
+      <button type="button" class="tier" data-level="XL" aria-pressed="false">
+        <b>XL</b>
+        <strong>重大事项</strong>
+        <span>4 家</span>
+        <span class="examples">上线前检查一下回滚方案</span>
+        <small>宁可慢一点</small>
+      </button>
+    </div>
+    <p class="fine">2026 年 12 月 30 日，作者的电脑，经 Magpie，回答有删节。当天 64 轮里有 60 轮请到了别家。中位耗时：闲聊 5.1 秒，日常 14.6 秒，难题 46.3 秒。</p>
+  </section>
 
-<section id="tiers" aria-label="四档难度">
-<article class="tier tS" style="--i:0"><b class="big" aria-hidden="true">S</b><div><h2><span>闲聊，</span> <span>请一家。</span></h2><div class="discs" aria-hidden="true"><i></i></div><p>“继续”“谢谢”“明天几号”</p><small>中位 5.1 秒</small></div></article>
-<article class="tier tM" style="--i:1"><b class="big" aria-hidden="true">M</b><div><h2><span>日常，</span> <span>请两家。</span></h2><div class="discs" aria-hidden="true"><i></i><i></i></div><p>翻译、改错、装东西</p><small>中位 14.6 秒</small></div></article>
-<article class="tier tL" style="--i:2"><b class="big" aria-hidden="true">L</b><div><h2><span>难题，</span> <span>请三家。</span></h2><div class="discs" aria-hidden="true"><i></i><i></i><i></i></div><p>排错、设计、调性能</p><small>中位 46.3 秒</small></div></article>
-<article class="tier tXL" style="--i:3"><b class="big" aria-hidden="true">XL</b><div><h2><span>大事，</span> <span>请四家。</span></h2><div class="discs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>上线、安全、数据迁移</p><small>宁可慢一点</small></div></article>
-</section>
+  <section class="wrap chapter split" id="save">
+    <div class="head">
+      <p class="eyebrow"><span>05</span>调用估算</p>
+      <h2><span>少调几次，</span> <span>能省多少？</span></h2>
+      <p>假设一百条消息中，简单问题请一家复核，难题请三家。拖动滑块，比较它与每条都请四家的调用次数。</p>
+    </div>
+    <div class="calc">
+<label for="hard">一百句话里，难题有几句<output id="hardOut" for="hard">10</output></label>
+<input id="hard" type="range" min="0" max="100" value="10">
+<div class="bars"><div class="bar us"><span>极限调度</span><i></i><b><output id="calls">120</output> 次</b></div><div class="bar"><span>每句都请四家</span><i></i><b>400 次</b></div></div>
+<p class="less"><span>比每句请四家少</span> <b id="less">70%</b></p>
+      <p class="fine">这里计算的是额外复核次数，主模型的回答不计入。实际算力、费用与用时取决于模型和上下文。</p>
+    </div>
+    <dl class="facts"><div><dt>只发一小段</dt><dd>复核方只需看到经过核对的短问题。不要附上原始对话或项目文件。</dd></div><div><dt>小事用小模型</dt><dd>能选小型号就选小型号，大模型留给难题。</dd></div><div><dt>不白等</dt><dd>额度用完、没登录或太慢的，自动歇一会儿，不反复重试。</dd></div><div><dt>不碰按量付费</dt><dd>只用你已经登录的订阅，不买额度。</dd></div></dl>
+  </section>
 
-<section id="rules">
-<div class="head wide"><h2><span>最强的 Agent 约束，</span> <span>就六条。</span></h2><p>写进每个客户端自己的规则和钩子里。你照常说话，智能体照着做。</p></div>
-<ol><li><h3>你的模型说了算。</h3><p>你在客户端里选了谁，就由谁负责到底。程序不替你换，也不改全局默认。</p></li><li><h3>先定怎样算做完。</h3><p>除了闲聊，动手前先写一句完成标准。能用命令验证的就跑，没跑过的写“未验证”。</p></li><li><h3>按难度请人。</h3><p>闲聊请 1 家，日常请 2 家，难题请 3 家，上线和安全请 4 家。同一家厂商只算一票。</p></li><li><h3>别家的话只当参考。</h3><p>能验证的先验证，不数票。别家说可以，也不算你点了头。</p></li><li><h3>秘密不出门。</h3><p>发出去的是重新写的一段问题。原话、文件、路径和密钥都留在你的电脑上。</p></li><li><h3>谁参与了，写清楚。</h3><p>每个回答末尾写明用了哪几家。没请到，也照实说。</p></li></ol>
-<p class="fine">规则和钩子管的是做事的步骤。文件权限、命令审批仍由你的客户端控制。</p>
-</section>
-
-<section id="markdown">
-<div class="head"><h2><span>一份 AGENTS.md，</span><span>先把一个 Agent 带好。</span></h2><p>无需另装 Apex 客户端，也不需要额外调度程序。把规则放进项目，由你本来就在用、且会读取 <code>AGENTS.md</code> 的智能体客户端按同一套目标、边界和验收方式工作。Markdown 会指导，不会自行运行或强制执行。</p></div>
-<div class="md-cards">
-<article><span class="md-index">01 · MARKDOWN</span><h3>规则看得见，改得动。</h3><p>纯文本写清主模型、完成标准、权限边界和验收。跟项目一起保存、审阅和版本管理，不必再学一套配置界面。</p></article>
-<article><span class="md-index">02 · ONE AGENT</span><h3>一个 Agent，也能很高效。</h3><p>主模型负责从计划到交付，先做必要的事、再验证结果。规则让日常任务默认不额外请求复核，目标是减少不必要的调用、等待和协调。</p></article>
-<article><span class="md-index">03 · OPTIONAL MAGPIE</span><h3>需要时，再开满配复核。</h3><p>配合 Magpie 和兼容的客户端，可按任务申请多模型意见。截图、图像、音频、视频也能按同一套目标与验收处理，带来更完整的上下文；前提是模型和接入路径支持相应输入。</p></article>
-</div>
-<div class="md-example"><div class="md-example-head"><div><span class="md-index">EXAMPLE · PROJECT AGENTS.MD</span><h3>先单 Agent；难题再请人看。</h3></div><p>下面是可改的指令示例，不是自动调度程序。</p></div>
-<pre id="md-config" tabindex="0"># Apex Dispatch · project rules
-
-## Default: one primary agent
-- Keep the model selected in my client as the primary model.
-- One primary agent owns the task, project edits, verification, and final answer.
-- For routine work, do not start extra agents or request extra model calls.
-- Before non-trivial work, state what done means; verify what can be checked.
-- Mark anything not actually checked as “not verified”.
-
-## Optional review budget
-- Example ceiling per task; these are not guaranteed or enforced by Markdown:
-- Only when I ask for review or the task warrants it, use these available routes:
-  - GPT-6.3: up to 2 review passes
-  - Grok: up to 1 review pass
-  - Opus 5.6: at most 1 review pass per task
-- Treat the two GPT-6.3 passes as one provider, not two independent votes.
-- If a route is unavailable or fails, report it; do not silently substitute or retry.
-- Reviewers give advice only. The primary agent checks evidence and owns fixes.
-
-## Boundaries
-- Do not change my primary model, grant permissions, or expose secrets.
-- Report which reviews were requested, completed, or unavailable.
-- These instructions do not themselves call models, enforce hard limits,
-  filter private data, or override client permissions.</pre>
-<div class="foot"><button class="btn" data-copy="已复制 AGENTS.md 示例" data-copy-target="#md-config"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制 AGENTS.md 示例</span></button></div>
-<p class="md-caveat">纯 Markdown 路径能提供同一套工作原则，但不会自己启动多模型，也不能硬性保证调用数、隐私过滤或文件权限。调用是否成功、模型是否可用，取决于客户端和 Magpie 的实际能力与授权；上面是每项任务的示例复核上限，不代表一定会调用。两个 GPT-6.3 复核仍只算一家厂商。</p></div>
-</section>
-
-<section id="round">
-<div class="head"><h2><span>六秒，</span> <span>多两双眼睛。</span></h2><p>一次真实的问答。问题是：首页图片有 5 MB，手机打开很慢，只改一处先改什么？</p></div>
-<figure class="race">
+  <section class="wrap chapter" id="round">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>06</span>一次复核实录</p><h2><span>六秒，</span> <span>多两双眼睛。</span></h2></div>
+      <p>一次真实的问答。问题是：首页图片有 5 MB，手机打开很慢，只改一处先改什么？</p>
+    </div>
+    <figure class="race">
 <div class="lane l0" style="--s:2.3"><div class="who"><b>GPT</b><span>gpt-6-luna</span></div><div class="track"><i></i><em>2.3 秒</em></div><blockquote>压缩并转成 WebP 或 AVIF。最容易忽略的是尺寸，要按手机实际显示的大小提供。</blockquote></div>
 <div class="lane l1" style="--s:6"><div class="who"><b>Grok</b><span>grok-4.7</span></div><div class="track"><i></i><em>6.0 秒</em></div><blockquote>按手机实际显示尺寸缩小，再改成 WebP。首屏图不要加懒加载。</blockquote></div>
 <div class="lane back" style="--s:6.1"><div class="who"><b>两份意见交回你的模型</b></div><div class="track"><em>6.1 秒</em></div><blockquote class="credit">参与：你的模型 + gpt-6-luna + grok-4.7</blockquote></div>
 <div class="miss"><span>这次没请</span><span><b>Claude</b> 额度用完</span><span><b>Gemini</b> 太慢</span><span><b>Cursor</b> 太慢</span></div>
 </figure>
 <p class="fine">2026 年 12 月 30 日，作者的电脑，经 Magpie，回答有删节。当天 64 轮里有 60 轮请到了别家。中位耗时：闲聊 5.1 秒，日常 14.6 秒，难题 46.3 秒。</p>
-</section>
+  </section>
 
-<section id="save">
-<div class="head"><h2><span>算力，</span> <span>留给难题。</span></h2><p>不用每句话都开大会。拖一拖，看看一百句话要请几次。</p></div>
-<div class="calc">
-<label for="hard">一百句话里，难题有几句<output id="hardOut" for="hard">10</output></label>
-<input id="hard" type="range" min="0" max="100" value="10">
-<div class="bars"><div class="bar us"><span>极限调度</span><i></i><b><output id="calls">120</output> 次</b></div><div class="bar"><span>每句都请四家</span><i></i><b>400 次</b></div></div>
-<p class="less"><span>比每句请四家少</span> <b id="less">70%</b></p>
-<p class="fine">难题请 3 家，其余请 1 家。这里只算次数，实际用量由各家结算。</p>
-</div>
-<dl><div><dt>只发一小段</dt><dd>别家收到的是一段短问题，不读你的对话和文件。</dd></div><div><dt>小事用小模型</dt><dd>能选小型号就选小型号，大模型留给难题。</dd></div><div><dt>不白等</dt><dd>额度用完、没登录或太慢的，自动歇一会儿，不反复重试。</dd></div><div><dt>不碰按量付费</dt><dd>只用你已经登录的订阅，不买额度。</dd></div></dl>
-</section>
+  <section class="wrap chapter" id="rules">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>07</span>工作原则</p><h2><span>最强的 Agent 约束，</span> <span>从六条规则开始。</span></h2></div>
+      <p>安装版把这些规则接入客户端。你选的主模型始终负责最终交付。</p>
+    </div>
+    <ol>
+<li><h3>你的模型说了算。</h3><p>你在客户端里选了谁，就由谁负责到底。程序不替你换，也不改全局默认。</p></li>
+<li><h3>先定怎样算做完。</h3><p>除了闲聊，动手前先写一句完成标准。能用命令验证的就跑，没跑过的写“未验证”。</p></li>
+<li><h3>按难度请人。</h3><p>目标为 S 档 1 家、M 档 2 家、L 档 3 家、XL 档 4 家。实际家数取决于可用渠道。</p></li>
+<li><h3>别家的话只当参考。</h3><p>能验证的先验证，不数票。别家说可以，也不算你点了头。</p></li>
+<li><h3>尽量少发。</h3><p>只提交经过改写、核对且获授权的问题。不要把私密内容交给复核方。</p></li>
+<li><h3>谁参与了，写清楚。</h3><p>每个回答末尾写明用了哪几家。没请到，也照实说。</p></li></ol>
+    <p class="fine">规则和钩子管的是做事的步骤。文件权限、命令审批仍由你的客户端控制。</p>
+  </section>
 
-<section id="private">
-<div class="head"><h2><span>密钥出不了门。</span></h2><p>智能体重写的问题，发出去之前还要过一道本机检查。下面跑的就是这段检查代码，改几个字试试。</p></div>
-<div class="gate" data-say="{&quot;key&quot;:&quot;拦下。像是密钥或密码，不会发给任何一家。&quot;,&quot;empty&quot;:&quot;写点什么。&quot;,&quot;long&quot;:&quot;太长。超过 6000 字不发。&quot;,&quot;encoding&quot;:&quot;像是乱码，不发。&quot;,&quot;mask&quot;:&quot;遮掉 {n} 处，再发：&quot;,&quot;ok&quot;:&quot;干净，可以发。&quot;}" data-ex="[&quot;登录报错，密码：hunter2demo，帮我看看&quot;,&quot;把 D:\\work\\报表.xlsx 发给 amy@example.com&quot;,&quot;首页图片 5 MB，先改哪里最划算？&quot;]">
+  <section class="wrap chapter split" id="private">
+    <div class="head">
+      <p class="eyebrow"><span>08</span>隐私检查</p>
+      <h2>发出去之前，先检查。</h2>
+      <p>用虚构示例试试拦截和遮盖。规则能识别部分密码、密钥、路径和邮箱，无法保证识别所有敏感信息。不要输入真实秘密。</p>
+    </div>
+    <div class="gate" data-say="{&quot;key&quot;:&quot;拦下。像是密钥或密码，不会发给任何一家。&quot;,&quot;empty&quot;:&quot;写点什么。&quot;,&quot;long&quot;:&quot;太长。超过 6000 字不发。&quot;,&quot;encoding&quot;:&quot;像是乱码，不发。&quot;,&quot;mask&quot;:&quot;遮掉 {n} 处，再发：&quot;,&quot;ok&quot;:&quot;干净，可以发。&quot;}" data-ex="[&quot;登录报错，密码：hunter2demo，帮我看看&quot;,&quot;把 D:\\work\\报表.xlsx 发给 amy@example.com&quot;,&quot;首页图片 5 MB，先改哪里最划算？&quot;]">
 <div class="tabs" role="group"><button aria-pressed="true">带密码</button><button aria-pressed="false">带路径和邮箱</button><button aria-pressed="false">普通问题</button></div>
 <label for="ask">准备发给别家的问题</label>
 <textarea id="ask" rows="2" spellcheck="false">登录报错，密码：hunter2demo，帮我看看</textarea>
 <p id="verdict" aria-live="polite" data-kind="stop"><b>拦下。像是密钥或密码，不会发给任何一家。</b><code></code></p>
 </div>
-</section>
+  </section>
 
-<section id="magpie" class="pane">
-<div class="head"><h2><span>配上 Magpie，</span> <span>满血。</span></h2><p>Magpie 管登录和本机网关，极限调度管怎么分、请谁、怎么验。两个都在下载包里。 <a class="more" href="https://github.com/yetone/magpie">了解 Magpie<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p></div>
-<figure class="shot"><button id="expand" aria-label="放大"><img src="manager.webp" width="1094" height="704" loading="lazy" alt="极限调度 3.0 的客户端页，列出每个客户端的主答模型和开关"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button><figcaption>Windows 管理器，演示数据</figcaption></figure>
-<div class="versus"><table><thead><tr><td></td><th scope="col">只用极限调度</th><th scope="col">配上 Magpie</th></tr></thead><tbody><tr><th scope="row">能请到谁</th><td data-l="只用极限调度">已经装好并登录的命令行</td><td data-l="配上 Magpie">再加上在 Magpie 里登录的 GPT、Grok 等订阅</td></tr><tr><th scope="row">怎么走</th><td data-l="只用极限调度">每次启动一个命令行</td><td data-l="配上 Magpie">本机网关直接回答</td></tr><tr><th scope="row">要装什么</th><td data-l="只用极限调度">每家一个命令行</td><td data-l="配上 Magpie">只要一个 Magpie</td></tr></tbody></table>
-<p class="fine">GPT 回答闲聊类问题，经 Magpie 的中位耗时是 4.6 秒，共 23 次，作者的电脑。</p></div>
-</section>
-
-<section id="paste">
-<div class="head"><h2><span>不想装程序？</span> <span>发一段话。</span></h2><p>复制下面这段，发给你正在用的智能体。它自己下载、读源码、先给你看要改什么，等你点头再配好。</p></div>
-<div class="prompt"><pre id="prompt" tabindex="0">请在这台电脑上帮我装好「极限调度」一键版。装完以后，每条消息仍由我在客户端里选的模型作答，再按难度自动请别家模型看一眼。
+  <section class="wrap chapter split" id="paste">
+    <div class="head">
+      <p class="eyebrow"><span>09</span>安装方式</p>
+      <h2><span>要自动调度？</span> <span>再装运行程序。</span></h2>
+      <p>Windows 版带图形管理器。已有 Node.js 的用户也可以复制下方指令，交给自己的 Agent，先预览改动，确认后再安装。只用项目规则可跳过这一步。</p>
+      <p class="install-note">安装版默认对每条符合条件的消息发起复核，普通任务也可能调用其他模型。它不会按任务累计上面的 2 / 1 / 1 上限。只想用一个 Agent，保留纯 AGENTS.md 配置即可。</p>
+      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a><a class="btn ghost" href="#clients">查看支持的客户端 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+      <small>Windows x64 · 3.0.1 · 102 MiB · 内含 Magpie</small>
+    </div>
+    <div class="editor">
+      <div class="prompt"><pre id="prompt" tabindex="0">请在这台电脑上帮我装好「极限调度」一键版。装完以后，每条消息仍由我在客户端里选的模型作答，再按难度自动请别家模型看一眼。
 
 1. 运行 node -v。需要 Node.js 18 或更新版本，没有就停下来告诉我，不要自己装。
 2. 新建一个临时文件夹，把 https://raw.githubusercontent.com/j0912hq7-Labs/Apex-Dispatch/main/apex.mjs 下载进去。只用这个地址。读一遍源码，确认它只做这几件事：改各客户端自己的规则和钩子文件、先备份、运行已登录的客户端命令行、访问本机的 Magpie。有别的就停下来告诉我。
@@ -142,23 +253,37 @@
 5. 告诉我：哪些客户端配好了，各自用什么模型，能请到哪几家，哪一家要我自己登录，哪个客户端要重开，以及怎么撤回。
 
 不要换我的主模型，不要替我登录，不要读取或显示密钥，不要开付费接口，不要改权限设置。做不到的步骤直接说做不到，不要绕过去。</pre><div class="foot"><button class="btn" data-copy="已复制，发给你的智能体"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制一键指令</span></button></div></div>
-<p class="fine">一键版是一个文件，需要 Node.js 18 或更新版本，目前只在 Windows 上实测过。撤回也是一句话，原来的配置文件会原样放回去。 <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/apex.mjs">看源码<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p>
-</section>
+      <p class="fine">一键版是一个文件，需要 Node.js 18 或更新版本，目前只在 Windows 上实测过。撤回也是一句话，原来的配置文件会原样放回去。 <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/apex.mjs">看源码<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p>
+    </div>
+  </section>
 
-<section id="clients">
-<h2><span>在你常用的客户端里。</span></h2>
-<dl class="where"><div><dt>每条消息自动触发</dt><dd>Claude Code、Codex、Antigravity、oh-my-pi、Gemini CLI</dd></div><div><dt>靠规则触发，偶尔会漏</dt><dd>Cursor、Grok Build</dd></div><div><dt>靠本机工具</dt><dd>Claude 桌面聊天，需要 Windows 版</dd></div><div><dt>不支持</dt><dd>ChatGPT 桌面聊天，它没有开放接口</dd></div></dl>
-<div class="faq"><details><summary>会换掉我的模型吗？</summary><p>不会。主答永远是你在客户端里选的那个。别家只看一眼，给参考意见。</p></details><details><summary>会多花钱吗？</summary><p>用的是你自己已经登录的订阅额度，不走按量付费接口。订阅本身的超额规则由各家决定。</p></details><details><summary>某一句不想让别家看？</summary><p>在消息里写“单独回答”或“只在本机”，这一句就不触发。也可以随时整个关掉。</p></details><details><summary>第一次要点什么？</summary><p>客户端会问能不能运行请别家的命令，选“总是允许”。Codex 还要输入 /hooks 核准一次。程序不替你改权限。</p></details><details><summary>怎么撤回？</summary><p>Windows 版在“接入”页撤回。一键版对智能体说一句：运行 node ~/.apex/apex.mjs undo。</p></details></div>
-</section>
+  <section class="wrap chapter" id="clients">
+    <p class="eyebrow"><span>10</span>兼容性与常见问题</p>
+    <h2><span>在你常用的客户端里。</span></h2>
+    <div class="split">
+      <dl class="where"><div><dt>每条消息自动触发</dt><dd>Claude Code、Codex、Antigravity、oh-my-pi、Gemini CLI</dd></div><div><dt>靠规则触发，偶尔会漏</dt><dd>Cursor、Grok Build</dd></div><div><dt>靠本机工具</dt><dd>Claude 桌面聊天，需要 Windows 版</dd></div><div><dt>不支持</dt><dd>ChatGPT 桌面聊天，它没有开放接口</dd></div></dl>
+      <div class="faq">
+<details><summary>会换掉我的模型吗？</summary><p>不会。主答永远是你在客户端里选的那个。别家只看一眼，给参考意见。</p></details>
+<details><summary>会多花钱吗？</summary><p>用的是你自己已经登录的订阅额度，不走按量付费接口。订阅本身的超额规则由各家决定。</p></details>
+<details><summary>某一句不想让别家看？</summary><p>在消息里写“单独回答”或“只在本机”，这一句就不触发。也可以随时整个关掉。</p></details>
+<details><summary>第一次要点什么？</summary><p>先核对命令和权限范围，再决定是否允许。Codex 的钩子还需通过 /hooks 核准。</p></details>
+<details><summary>怎么撤回？</summary><p>Windows 版在“接入”页撤回。一键版对智能体说一句：运行 node ~/.apex/apex.mjs undo。</p></details></div>
+    </div>
+  </section>
 
-<section class="end">
-<img class="burst" src="burst.webp" width="1600" height="1000" loading="lazy" alt="">
-<h2><span>每句话，</span> <span>都有人把关。</span></h2>
-<div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a><button class="btn two" data-copy="已复制，发给你的智能体"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制一键指令</span></button></div>
-<a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">版本说明和校验值<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
-</section>
+  <section class="wrap closing">
+    <div><h2><span>先写规则。</span> <span>需要时再加模型。</span></h2>
+      <div class="go">
+        <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>获取 AGENTS.md</a>
+        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a>
+      </div>
+      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">版本说明和校验值<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+    <img src="poster.webp?v=copper" width="1600" height="1000" loading="lazy" alt="">
+  </section>
+  <p role="status" id="notice" data-failure="已选中文本，请手动复制"></p>
 </main>
-<footer><a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--tier)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a><div><a href="https://j0912hq7-labs.github.io/j0912hq7-Labs/">作品集</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/issues">使用反馈</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/NOTICE.md">来源与许可</a></div></footer>
+<footer class="wrap"><a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--copper)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a><div><a href="https://j0912hq7-labs.github.io/j0912hq7-Labs/">作品集</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/issues">使用反馈</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/NOTICE.md">来源与许可</a></div></footer>
 <dialog id="viewer" aria-label="极限调度 3.0 的客户端页，列出每个客户端的主答模型和开关"><form method="dialog"><button class="round" aria-label="关闭"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><img src="manager.webp" alt="极限调度 3.0 的客户端页，列出每个客户端的主答模型和开关" loading="lazy"></dialog>
 </body>
 </html>

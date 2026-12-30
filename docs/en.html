@@ -3,137 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apex Dispatch · The strictest rules for your agent</title>
-<meta name="description" content="The strictest agent constraints, in plain AGENTS.md. No extra Apex app: keep one focused primary agent, verify the work, and optionally add Magpie-powered model reviews.">
-<meta name="theme-color" content="#030405"><meta name="color-scheme" content="dark">
+<title>Apex Dispatch · One model, one agent</title>
+<meta name="description" content="Set goals and checks in AGENTS.md. Keep one agent on the job and avoid redundant calls, with no extra Apex app. Add Magpie for optional reviews.">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
 <link rel="alternate" hreflang="en" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
 <link rel="alternate" hreflang="ko" href="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
 <link rel="alternate" hreflang="x-default" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="Apex Dispatch · The strictest rules for your agent"><meta property="og:description" content="The strictest agent constraints, in plain AGENTS.md. No extra Apex app: keep one focused primary agent, verify the work, and optionally add Magpie-powered model reviews."><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Apex Dispatch"><meta property="og:title" content="Apex Dispatch · One model, one agent"><meta property="og:description" content="Set goals and checks in AGENTS.md. Keep one agent on the job and avoid redundant calls, with no extra Apex app. Add Magpie for optional reviews."><meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html"><meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover-studio.png"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="800"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg?v=copper" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="geist-700.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261230-1">
-<script type="module" src="site.js?v=20261230-1"></script>
+<link rel="stylesheet" href="style.css?v=20261230-studio">
+<script type="module" src="site.js?v=20261230-studio"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--tier)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a>
-<nav><a href="#rules">Rules</a><a href="#markdown">AGENTS.md</a><a href="#save">Compute</a><a href="#magpie">Magpie</a><a href="#paste">Setup prompt</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a></nav>
-<div class="langs" role="group" aria-label="Language"><a lang="zh-CN" hreflang="zh-CN" href="./">中文</a><a lang="en" hreflang="en" href="en.html" aria-current="page">EN</a><a lang="ko" hreflang="ko" href="ko.html">한국어</a></div>
+  <div class="wrap topbar">
+    <a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--copper)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a>
+    <nav>
+      <a href="#markdown">AGENTS.md</a>
+      <a href="#budget">Review limits</a>
+      <a href="#save">Usage</a>
+      <a href="#magpie">Magpie</a>
+      <a href="#rules">Rules</a>
+      <a href="#paste">Setup</a>
+    </nav>
+    <a class="git" href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="langs" role="group" aria-label="Language"><a lang="zh-CN" hreflang="zh-CN" href="./">中文</a><a lang="en" hreflang="en" href="en.html" aria-current="page">EN</a><a lang="ko" hreflang="ko" href="ko.html">한국어</a></div>
+  </div>
 </header>
 <main id="main">
-<section class="hero">
-<div class="stage"><img src="poster.webp" alt="A metal letter A with glowing spheres closing in from around it" width="1600" height="900" fetchpriority="high"><canvas id="stage" aria-hidden="true"></canvas></div>
-<div class="copy">
-<h1><span>Your model answers.</span> <span>Others check.</span></h1>
-<p>Apex Dispatch gives agents the strictest rules around. No extra Apex app is needed: put the rules in a project <code>AGENTS.md</code> read by your existing client, and one focused agent can plan, work, and verify with your chosen model. Keep routine work single-agent; add Magpie-powered reviews only when you need them.</p>
-<div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a><button class="btn two" data-copy="Copied. Send it to your agent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy the setup prompt</span></button></div>
-<small>Windows x64 · 3.0 · 102 MiB · Magpie included</small>
-</div>
-<div class="say">
-<label for="line">Say something</label>
-<input id="line" type="text" autocomplete="off" spellcheck="false" maxlength="400" placeholder="Type any message" data-samples="[&quot;hello&quot;,&quot;translate this paragraph into Korean&quot;,&quot;why does the home page sometimes fail to load?&quot;,&quot;check the rollback plan before release&quot;]">
-<output for="line" id="grade"><span>Grade</span><b id="tier">S</b><i></i><span>asks</span><b id="seats">1</b><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></output>
-<p>This is the grading code from the product. It runs in your browser and sends nothing.</p>
-</div>
-<button id="motion" class="round" aria-label="Pause motion" data-pause="Pause motion" data-play="Play motion"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></button>
-</section>
+  <section class="wrap hero">
+    <div class="intro">
+      <p class="eyebrow"><span>Apex Dispatch</span>v3.0.1</p>
+      <h1><span>One model.</span> <span>One agent.</span></h1>
+      <p class="lede">If your client reads <strong>AGENTS.md</strong>, you don’t need a separate Apex app. Set a goal and define the checks. The model you chose handles both the work and the verification.</p>
+      <div class="go">
+        <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>Get AGENTS.md</a>
+        <a class="btn ghost" href="#magpie">Add Magpie <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </div>
+      <p class="hint">Avoid repeat calls. Save compute for the hard parts.</p>
+    </div>
+    <figure class="sculpture">
+      <div class="stage">
+        <img src="poster.webp?v=copper" alt="A polished silver A with a copper core, reflected in dark water" width="1600" height="1000" fetchpriority="high">
+        <canvas id="stage" aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="controls">
+        <div role="group" aria-label="Material finish">
+          <button type="button" aria-pressed="true" data-finish="copper"><i></i>Copper</button>
+          <button type="button" aria-pressed="false" data-finish="silver"><i></i>Titanium</button>
+          <button type="button" aria-pressed="false" data-finish="blue"><i></i>Cobalt</button>
+        </div>
+        <button type="button" id="unfold" data-join="Assemble" data-open="Explode" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Explode</span></button>
+        <button id="motion" class="motion" aria-label="Pause motion" data-pause="Pause motion" data-play="Play motion"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
 
-<section id="tiers" aria-label="Four grades">
-<article class="tier tS" style="--i:0"><b class="big" aria-hidden="true">S</b><div><h2><span>Small talk</span> <span>asks one.</span></h2><div class="discs" aria-hidden="true"><i></i></div><p>&quot;go on&quot;, &quot;thanks&quot;, &quot;what day is it&quot;</p><small>median 5.1 s</small></div></article>
-<article class="tier tM" style="--i:1"><b class="big" aria-hidden="true">M</b><div><h2><span>Daily work</span> <span>asks two.</span></h2><div class="discs" aria-hidden="true"><i></i><i></i></div><p>translate, fix, install</p><small>median 14.6 s</small></div></article>
-<article class="tier tL" style="--i:2"><b class="big" aria-hidden="true">L</b><div><h2><span>Hard problems</span> <span>ask three.</span></h2><div class="discs" aria-hidden="true"><i></i><i></i><i></i></div><p>debug, design, tune</p><small>median 46.3 s</small></div></article>
-<article class="tier tXL" style="--i:3"><b class="big" aria-hidden="true">XL</b><div><h2><span>Big moves</span> <span>ask four.</span></h2><div class="discs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>releases, security, data moves</p><small>slower on purpose</small></div></article>
-</section>
+  <section class="wrap chapter split" id="markdown">
+    <div class="head">
+      <p class="eyebrow"><span>01</span>Plain Markdown</p>
+      <h2><span>One file for</span> <span>the whole task.</span></h2>
+      <p>Find or create <code>AGENTS.md</code> in the project root. Merge this example with your existing rules, then open the project in a client that reads the file.</p>
+      <ol class="steps">
+        <li><strong>Keep your model</strong><p>One agent plans, edits, checks and delivers. Routine work skips extra model calls.</p></li>
+        <li><strong>Define a concrete check</strong><p>For a homepage update, check all three languages and list the screen widths you tested. Flag anything you couldn’t verify.</p></li>
+        <li><strong>Review on demand</strong><p>Other models can flag issues. Your primary model checks the evidence and makes fixes. Your client still controls permissions.</p></li>
+      </ol>
+    </div>
+    <div class="editor">
+      <div class="filename"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg> AGENTS.md</div>
+      <pre id="md-config" tabindex="0"># Apex Dispatch · Project rules
 
-<section id="rules">
-<div class="head wide"><h2><span>The strictest rules.</span> <span>Just six.</span></h2><p>They live in each client's own rules and hooks. You talk as usual, the agent follows them.</p></div>
-<ol><li><h3>Your model decides.</h3><p>Whoever you picked in the client owns the answer. The program never swaps it or touches your global default.</p></li><li><h3>Say what done means.</h3><p>Except for small talk, the agent writes one line on what counts as done before it starts. It runs what a command can prove and marks the rest &quot;not verified&quot;.</p></li><li><h3>Ask by difficulty.</h3><p>One vendor for small talk, two for daily work, three for hard problems, four for releases and security. One vendor, one voice.</p></li><li><h3>Other answers are only advice.</h3><p>Verify first, never count votes. A yes from another model is not a yes from you.</p></li><li><h3>Secrets stay home.</h3><p>What leaves is one rewritten question. Your words, files, paths and keys stay on your computer.</p></li><li><h3>Name who took part.</h3><p>Every answer ends with the models that helped. If nobody came back, it says so.</p></li></ol>
-<p class="fine">Rules and hooks govern the steps of the work. File permissions and command approval stay with your client.</p>
-</section>
+## Use one agent by default
+- Keep my selected primary model and global defaults.
+- One agent plans, edits, verifies and delivers the final answer.
+- Skip extra agents and model reviews for routine tasks.
+- Define completion criteria before work starts. Run available checks and flag anything not verified.
 
-<section id="markdown">
-<div class="head"><h2><span>One AGENTS.md.</span><span>One agent, well guided.</span></h2><p>No extra Apex client to install. Put the rules in your project and let an existing client that reads <code>AGENTS.md</code> follow the same objectives, boundaries, and acceptance checks.</p></div>
-<div class="md-cards">
-<article><span class="md-index">01 · MARKDOWN</span><h3>Visible. Editable. Versioned.</h3><p>Plain text sets the primary model, definition of done, boundaries, and checks. Keep it with the project so the rules can be reviewed and tracked like code.</p></article>
-<article><span class="md-index">02 · ONE AGENT</span><h3>One agent can work efficiently.</h3><p>One primary agent owns the plan, changes, and delivery. Start with the necessary work, then verify it. The default instruction requests no extra reviews for routine tasks, aiming to avoid needless calls, waits, and coordination.</p></article>
-<article><span class="md-index">03 · OPTIONAL MAGPIE</span><h3>Bring in reviews when needed.</h3><p>With Magpie and a compatible client, request opinions from available models for harder work. Screenshots, images, audio, and video can follow the same objectives and checks for richer context—when your selected model and client or Magpie route support those inputs.</p></article>
-</div>
-<div class="md-example"><div class="md-example-head"><div><span class="md-index">EXAMPLE · PROJECT AGENTS.MD</span><h3>Solo by default. Reviews for hard tasks.</h3></div><p>An editable instruction example, not an orchestration program.</p></div>
-<pre id="md-config" tabindex="0"># Apex Dispatch · project rules
+## Optional reviews · Example limits per task
+Only request a review when I ask or when the task warrants it. Use authorized, available routes only.
+- GPT-6.3 up to 2 review passes
+- Grok up to 1 review pass
+- Opus 5.6 at most 1 review pass per task
 
-## Default: one primary agent
-- Keep the model selected in my client as the primary model.
-- One primary agent owns the task, project edits, verification, and final answer.
-- For routine work, do not start extra agents or request extra model calls.
-- Before non-trivial work, state what done means; verify what can be checked.
-- Mark anything not actually checked as “not verified”.
-
-## Optional review budget
-- Example ceiling per task; these are not guaranteed or enforced by Markdown:
-- Only when I ask for review or the task warrants it, use these available routes:
-  - GPT-6.3: up to 2 review passes
-  - Grok: up to 1 review pass
-  - Opus 5.6: at most 1 review pass per task
-- Treat the two GPT-6.3 passes as one provider, not two independent votes.
-- If a route is unavailable or fails, report it; do not silently substitute or retry.
-- Reviewers give advice only. The primary agent checks evidence and owns fixes.
+Two GPT-6.3 passes count as one provider. Reviews are advice. The primary model verifies the evidence and owns fixes.
+Report unavailable routes or failures. Never silently substitute or retry.
 
 ## Boundaries
-- Do not change my primary model, grant permissions, or expose secrets.
-- Report which reviews were requested, completed, or unavailable.
-- These instructions do not themselves call models, enforce hard limits,
-  filter private data, or override client permissions.</pre>
-<div class="foot"><button class="btn" data-copy="AGENTS.md example copied" data-copy-target="#md-config"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy AGENTS.md example</span></button></div>
-<p class="md-caveat">Markdown can provide the same working principles, but it does not call other models or hard-enforce call counts, privacy filtering, or file permissions. Actual execution, availability, and authorization depend on the client and Magpie. These are example review ceilings per task, not guaranteed calls. Two GPT-6.3 reviews still count as one vendor.</p></div>
-</section>
+- Don’t expand permissions, reveal secrets or share project material without authorization.
+- Report requested, completed and unavailable reviews.
+- These rules cannot trigger calls, enforce hard limits or filter private data by themselves.</pre>
+      <div class="foot"><button type="button" class="btn" data-copy="Rules copied" data-copy-target="#md-config"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy rules</span></button><a class="btn ghost file-save" href="#md-config" download="AGENTS.md"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download file</a></div>
+      <p class="fine">Markdown guides the agent. It can’t run commands, call models or enforce limits on its own.</p>
+    </div>
+  </section>
 
-<section id="round">
-<div class="head"><h2><span>Six seconds.</span> <span>Two more pairs of eyes.</span></h2><p>One real round. The question: the home page image is 5 MB and slow on phones. If you change one thing, what comes first?</p></div>
-<figure class="race">
+  <section class="wrap chapter" id="budget">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>02</span>Review limits</p><h2><span>Review when needed.</span> <span>Set your own limits.</span></h2></div>
+      <p>These sample limits apply to one task. Routine work can use the primary model alone. The installed runtime does not enforce these limits automatically.</p>
+    </div>
+    <div class="budget-grid">
+      <div class="limit"><h3>GPT-6.3</h3><p>Per task, up to <strong>2 passes</strong></p><p>Look for gaps, then check the fix</p></div>
+      <div class="limit"><h3>Grok</h3><p>Per task, up to <strong>1 pass</strong></p><p>Challenge an assumption</p></div>
+      <div class="limit"><h3>Opus 5.6</h3><p>Per task, up to <strong>1 pass</strong></p><p>Weigh the most important trade-off</p></div>
+    </div>
+    <p class="fine">Two GPT-6.3 passes count as one provider. Availability depends on your client, routes and permissions. Report any unavailable route.</p>
+  </section>
+
+  <section class="magpie" id="magpie">
+    <div class="wrap chapter">
+      <div class="split">
+        <div class="head">
+          <p class="eyebrow"><span>03</span>Model reviews</p>
+          <h2><span>Add Magpie for</span> <span>more reviewers.</span></h2>
+          <p>Use Magpie with the Apex runtime. Magpie manages sign-in and the local gateway. Apex chooses reviewers by difficulty. The Windows package includes both.</p>
+          <p>Automatic reviews send a rewritten text question. For multimodal work, use a compatible client and model to compare screenshots or review an edit with video and audio. Only share authorized material.</p>
+          <a class="more" href="https://github.com/yetone/magpie">About Magpie<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+        </div>
+        <figure class="shot"><button id="expand" aria-label="Enlarge"><img src="manager.webp" width="1094" height="704" loading="lazy" alt="The clients page of Apex Dispatch 3.0 with the main model and a switch for every client"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button><figcaption>Windows manager in Chinese, demo data</figcaption></figure>
+      </div>
+      <div class="versus"><table><thead><tr><td></td><th scope="col">Runtime with CLI tools</th><th scope="col">Runtime with Magpie</th></tr></thead><tbody><tr><th scope="row">Who can be asked</th><td data-l="Runtime with CLI tools">Command lines you have installed and signed in to</td><td data-l="Runtime with Magpie">Plus GPT, Grok and other subscriptions signed in to Magpie</td></tr><tr><th scope="row">How it travels</th><td data-l="Runtime with CLI tools">Starts a command line each time</td><td data-l="Runtime with Magpie">Supported subscriptions use the local gateway. Other routes use CLI tools.</td></tr><tr><th scope="row">What to install</th><td data-l="Runtime with CLI tools">One command line per vendor</td><td data-l="Runtime with Magpie">The runtime and Magpie. Claude and Cursor still require their own command-line tools.</td></tr></tbody></table>
+<p class="fine">Through Magpie, GPT answered small-talk questions in a median of 4.6 s over 23 calls on the author's computer.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="tiers">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>04</span>Installed runtime · Routing demo</p><h2><span>Match the review</span> <span>to the task.</span></h2></div>
+      <p>Type a task or select an example. The installed runtime sets a target number of providers per message. Availability and fallback attempts can change the result. This demo runs in your browser.</p>
+    </div>
+    <div class="say">
+      <label for="line">Say something</label>
+<input id="line" type="text" autocomplete="off" spellcheck="false" maxlength="400" placeholder="Type any message" data-samples="[&quot;hello&quot;,&quot;translate this paragraph into Korean&quot;,&quot;why does the home page sometimes fail to load?&quot;,&quot;check the rollback plan before release&quot;]">
+<output for="line" id="grade" aria-live="polite"><span>Grade</span><b id="tier">S</b><i></i><span>Target</span><b id="seats">1</b></output>
+    </div>
+    <div class="levels">
+      <button type="button" class="tier" data-level="S" aria-pressed="false">
+        <b>S</b>
+        <strong>Chat</strong>
+        <span>1 provider</span>
+        <span class="examples">hello</span>
+        <small>median 5.1 s</small>
+      </button>
+      <button type="button" class="tier" data-level="M" aria-pressed="false">
+        <b>M</b>
+        <strong>Routine</strong>
+        <span>2 providers</span>
+        <span class="examples">translate this paragraph into Korean</span>
+        <small>median 14.6 s</small>
+      </button>
+      <button type="button" class="tier" data-level="L" aria-pressed="false">
+        <b>L</b>
+        <strong>Complex</strong>
+        <span>3 providers</span>
+        <span class="examples">why does the home page sometimes fail to load?</span>
+        <small>median 46.3 s</small>
+      </button>
+      <button type="button" class="tier" data-level="XL" aria-pressed="false">
+        <b>XL</b>
+        <strong>High stakes</strong>
+        <span>4 providers</span>
+        <span class="examples">check the rollback plan before release</span>
+        <small>slower on purpose</small>
+      </button>
+    </div>
+    <p class="fine">30 December 2026, on the author's computer, through Magpie. Shortened and translated from Chinese. That day 60 of 64 rounds got an answer from another vendor. Median time: 5.1 s for small talk, 14.6 s for daily work, 46.3 s for hard problems.</p>
+  </section>
+
+  <section class="wrap chapter split" id="save">
+    <div class="head">
+      <p class="eyebrow"><span>05</span>Call estimate</p>
+      <h2><span>How many calls</span> <span>could you save?</span></h2>
+      <p>Take 100 messages. Send simple questions to one reviewer and difficult ones to three. Move the slider to compare that with always asking four.</p>
+    </div>
+    <div class="calc">
+<label for="hard">Hard ones among a hundred messages<output id="hardOut" for="hard">10</output></label>
+<input id="hard" type="range" min="0" max="100" value="10">
+<div class="bars"><div class="bar us"><span>Apex Dispatch</span><i></i><b><output id="calls">120</output> calls</b></div><div class="bar"><span>Four for every message</span><i></i><b>400 calls</b></div></div>
+<p class="less"><span>fewer calls</span> <b id="less">70%</b></p>
+      <p class="fine">This counts extra review calls only. The primary answer is excluded. Compute, cost and time depend on the model and context.</p>
+    </div>
+    <dl class="facts"><div><dt>A short question</dt><dd>Share a short, reviewed question. Leave the original conversation and files out.</dd></div><div><dt>Small models for small talk</dt><dd>Where a vendor has a small model, small talk goes there. The big ones wait for hard problems.</dd></div><div><dt>No waiting for nothing</dt><dd>A vendor that is out of quota, signed out or slow rests for a while instead of being retried.</dd></div><div><dt>No metered APIs</dt><dd>It uses subscriptions you are already signed in to and never buys credits.</dd></div></dl>
+  </section>
+
+  <section class="wrap chapter" id="round">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>06</span>A recorded review</p><h2><span>Six seconds.</span> <span>Two more pairs of eyes.</span></h2></div>
+      <p>One real round. The question: the home page image is 5 MB and slow on phones. If you change one thing, what comes first?</p>
+    </div>
+    <figure class="race">
 <div class="lane l0" style="--s:2.3"><div class="who"><b>GPT</b><span>gpt-6-luna</span></div><div class="track"><i></i><em>2.3 s</em></div><blockquote>Compress it and convert to WebP or AVIF. The part people miss is size: serve it at the size phones really show.</blockquote></div>
 <div class="lane l1" style="--s:6"><div class="who"><b>Grok</b><span>grok-4.7</span></div><div class="track"><i></i><em>6.0 s</em></div><blockquote>Scale it to the size phones really show, then convert to WebP. Do not lazy-load the first image.</blockquote></div>
 <div class="lane back" style="--s:6.1"><div class="who"><b>Both views go back to your model</b></div><div class="track"><em>6.1 s</em></div><blockquote class="credit">Models: yours + gpt-6-luna + grok-4.7</blockquote></div>
 <div class="miss"><span>Not asked this time</span><span><b>Claude</b> out of quota</span><span><b>Gemini</b> too slow</span><span><b>Cursor</b> too slow</span></div>
 </figure>
 <p class="fine">30 December 2026, on the author's computer, through Magpie. Shortened and translated from Chinese. That day 60 of 64 rounds got an answer from another vendor. Median time: 5.1 s for small talk, 14.6 s for daily work, 46.3 s for hard problems.</p>
-</section>
+  </section>
 
-<section id="save">
-<div class="head"><h2><span>Save compute</span> <span>for what is hard.</span></h2><p>Not every line needs a meeting. Drag to see how many calls a hundred messages take.</p></div>
-<div class="calc">
-<label for="hard">Hard ones among a hundred messages<output id="hardOut" for="hard">10</output></label>
-<input id="hard" type="range" min="0" max="100" value="10">
-<div class="bars"><div class="bar us"><span>Apex Dispatch</span><i></i><b><output id="calls">120</output> calls</b></div><div class="bar"><span>Four for every message</span><i></i><b>400 calls</b></div></div>
-<p class="less"><span>fewer calls</span> <b id="less">70%</b></p>
-<p class="fine">Three vendors for a hard message, one for the rest. This counts calls only. Actual usage is metered by each vendor.</p>
-</div>
-<dl><div><dt>A short question</dt><dd>Others get one short paragraph. They never read your chat or files.</dd></div><div><dt>Small models for small talk</dt><dd>Where a vendor has a small model, small talk goes there. The big ones wait for hard problems.</dd></div><div><dt>No waiting for nothing</dt><dd>A vendor that is out of quota, signed out or slow rests for a while instead of being retried.</dd></div><div><dt>No metered APIs</dt><dd>It uses subscriptions you are already signed in to and never buys credits.</dd></div></dl>
-</section>
+  <section class="wrap chapter" id="rules">
+    <div class="wide-head">
+      <div><p class="eyebrow"><span>07</span>Working rules</p><h2><span>Six rules for</span> <span>stronger agent control.</span></h2></div>
+      <p>The installed runtime connects these rules to your client. The model you choose stays responsible for delivery.</p>
+    </div>
+    <ol>
+<li><h3>Your model decides.</h3><p>Whoever you picked in the client owns the answer. The program never swaps it or touches your global default.</p></li>
+<li><h3>Say what done means.</h3><p>Except for small talk, the agent writes one line on what counts as done before it starts. It runs what a command can prove and marks the rest &quot;not verified&quot;.</p></li>
+<li><h3>Ask by difficulty.</h3><p>The targets are one provider for S, two for M, three for L and four for XL. Actual participation depends on availability.</p></li>
+<li><h3>Other answers are only advice.</h3><p>Verify first, never count votes. A yes from another model is not a yes from you.</p></li>
+<li><h3>Share less.</h3><p>Only send a short, reviewed question you have permission to share. Leave private material out.</p></li>
+<li><h3>Name who took part.</h3><p>Every answer ends with the models that helped. If nobody came back, it says so.</p></li></ol>
+    <p class="fine">Rules and hooks govern the steps of the work. File permissions and command approval stay with your client.</p>
+  </section>
 
-<section id="private">
-<div class="head"><h2><span>Keys do not leave.</span></h2><p>The question your agent rewrote passes one more check on your computer before it goes out. This is that code. Change a few words and see.</p></div>
-<div class="gate" data-say="{&quot;key&quot;:&quot;Stopped. It looks like a key or a password. Nobody gets it.&quot;,&quot;empty&quot;:&quot;Write something.&quot;,&quot;long&quot;:&quot;Too long. Nothing over 6,000 characters goes out.&quot;,&quot;encoding&quot;:&quot;This looks garbled. It does not go out.&quot;,&quot;mask&quot;:&quot;{n} masked, then sent:&quot;,&quot;ok&quot;:&quot;Clean. It may go out.&quot;}" data-ex="[&quot;Login fails, password: hunter2demo, please take a look&quot;,&quot;Send D:\\work\\report.xlsx to amy@example.com&quot;,&quot;The home page image is 5 MB. What should I fix first?&quot;]">
+  <section class="wrap chapter split" id="private">
+    <div class="head">
+      <p class="eyebrow"><span>08</span>Privacy check</p>
+      <h2>Check before sharing.</h2>
+      <p>Try the filter with fictional examples. It can block some credentials and mask paths or email addresses. It can miss sensitive data. Don’t type real secrets here.</p>
+    </div>
+    <div class="gate" data-say="{&quot;key&quot;:&quot;Stopped. It looks like a key or a password. Nobody gets it.&quot;,&quot;empty&quot;:&quot;Write something.&quot;,&quot;long&quot;:&quot;Too long. Nothing over 6,000 characters goes out.&quot;,&quot;encoding&quot;:&quot;This looks garbled. It does not go out.&quot;,&quot;mask&quot;:&quot;{n} masked, then sent:&quot;,&quot;ok&quot;:&quot;Clean. It may go out.&quot;}" data-ex="[&quot;Login fails, password: hunter2demo, please take a look&quot;,&quot;Send D:\\work\\report.xlsx to amy@example.com&quot;,&quot;The home page image is 5 MB. What should I fix first?&quot;]">
 <div class="tabs" role="group"><button aria-pressed="true">With a password</button><button aria-pressed="false">With a path and email</button><button aria-pressed="false">Ordinary question</button></div>
 <label for="ask">Question about to go out</label>
 <textarea id="ask" rows="2" spellcheck="false">Login fails, password: hunter2demo, please take a look</textarea>
 <p id="verdict" aria-live="polite" data-kind="stop"><b>Stopped. It looks like a key or a password. Nobody gets it.</b><code></code></p>
 </div>
-</section>
+  </section>
 
-<section id="magpie" class="pane">
-<div class="head"><h2><span>Add Magpie.</span> <span>Full power.</span></h2><p>Magpie handles sign-ins and the local gateway. Apex Dispatch decides how hard a message is, whom to ask and how to check. Both are in the download. <a class="more" href="https://github.com/yetone/magpie">About Magpie<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p></div>
-<figure class="shot"><button id="expand" aria-label="Enlarge"><img src="manager.webp" width="1094" height="704" loading="lazy" alt="The clients page of Apex Dispatch 3.0 with the main model and a switch for every client"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button><figcaption>Windows manager in Chinese, demo data</figcaption></figure>
-<div class="versus"><table><thead><tr><td></td><th scope="col">Apex Dispatch alone</th><th scope="col">With Magpie</th></tr></thead><tbody><tr><th scope="row">Who can be asked</th><td data-l="Apex Dispatch alone">Command lines you have installed and signed in to</td><td data-l="With Magpie">Plus GPT, Grok and other subscriptions signed in to Magpie</td></tr><tr><th scope="row">How it travels</th><td data-l="Apex Dispatch alone">Starts a command line each time</td><td data-l="With Magpie">The local gateway answers directly</td></tr><tr><th scope="row">What to install</th><td data-l="Apex Dispatch alone">One command line per vendor</td><td data-l="With Magpie">Just Magpie</td></tr></tbody></table>
-<p class="fine">Through Magpie, GPT answered small-talk questions in a median of 4.6 s over 23 calls on the author's computer.</p></div>
-</section>
-
-<section id="paste">
-<div class="head"><h2><span>No installer?</span> <span>Send one prompt.</span></h2><p>Copy this and send it to the agent you already use. It downloads the file, reads the source, shows you what would change and waits for your yes.</p></div>
-<div class="prompt"><pre id="prompt" tabindex="0">Please set up the one-file edition of Apex Dispatch on this computer. Afterwards the model I picked in my client still answers every message, and models from other vendors take a look first, depending on how hard the message is.
+  <section class="wrap chapter split" id="paste">
+    <div class="head">
+      <p class="eyebrow"><span>09</span>Installation</p>
+      <h2><span>Want automation?</span> <span>Add the runtime.</span></h2>
+      <p>The Windows app includes a manager. If you already have Node.js, you can also give your agent the setup prompt below. Check the proposed changes before approving. Skip this step for Markdown alone.</p>
+      <p class="install-note">By default, the installed runtime requests reviews for every eligible message, including routine ones. It does not track the sample 2 / 1 / 1 limits across a task. For one agent alone, use just AGENTS.md.</p>
+      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a><a class="btn ghost" href="#clients">See supported clients <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+      <small>Windows x64 · 3.0.1 · 102 MiB · Magpie included</small>
+    </div>
+    <div class="editor">
+      <div class="prompt"><pre id="prompt" tabindex="0">Please set up the one-file edition of Apex Dispatch on this computer. Afterwards the model I picked in my client still answers every message, and models from other vendors take a look first, depending on how hard the message is.
 
 1. Run node -v. It needs Node.js 18 or newer. If it is missing, stop and tell me. Do not install it yourself.
 2. Create a temporary folder and download https://raw.githubusercontent.com/j0912hq7-Labs/Apex-Dispatch/main/apex.mjs into it. Use only this address. Read the source and confirm it does only these things: edit the rule and hook files of my own clients, back them up first, run command lines I am signed in to, and talk to Magpie on this computer. If you find anything else, stop and tell me.
@@ -142,23 +253,37 @@
 5. Tell me which clients are ready and which model each one uses, which vendors can be asked, which one I need to sign in to myself, which clients to restart, and how to undo it.
 
 Do not change my main model, sign in for me, read or show keys, turn on paid APIs or change permission settings. If a step cannot be done, say so. Do not work around it.</pre><div class="foot"><button class="btn" data-copy="Copied. Send it to your agent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy the setup prompt</span></button></div></div>
-<p class="fine">The one-file edition needs Node.js 18 or newer and has only been tested on Windows so far. Undo is one sentence too, and your old settings files come back exactly as they were. <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/apex.mjs">Read the source<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p>
-</section>
+      <p class="fine">The one-file edition needs Node.js 18 or newer and has only been tested on Windows so far. Undo is one sentence too, and your old settings files come back exactly as they were. <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/apex.mjs">Read the source<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></p>
+    </div>
+  </section>
 
-<section id="clients">
-<h2><span>In the clients you already use.</span></h2>
-<dl class="where"><div><dt>Starts on every message</dt><dd>Claude Code, Codex, Antigravity, oh-my-pi, Gemini CLI</dd></div><div><dt>Follows rules, may miss a few</dt><dd>Cursor, Grok Build</dd></div><div><dt>Through a local tool</dt><dd>Claude desktop chat, with the Windows edition</dd></div><div><dt>Not supported</dt><dd>ChatGPT desktop chat, which has no interface for this</dd></div></dl>
-<div class="faq"><details><summary>Will it change my model?</summary><p>No. The model you picked in the client always answers. The others only take a look and give advice.</p></details><details><summary>Does it cost extra?</summary><p>It uses the subscriptions you are already signed in to and no metered APIs. Each vendor sets its own rules for going over a plan.</p></details><details><summary>What if one message should stay private?</summary><p>Write &quot;answer alone&quot; or &quot;local only&quot; in the message and it will not start. You can also switch everything off at any time.</p></details><details><summary>What do I have to approve?</summary><p>Your client asks whether it may run the command that asks the others. Choose &quot;always allow&quot;. In Codex, also type /hooks once. The program never changes your permissions for you.</p></details><details><summary>How do I undo it?</summary><p>In the Windows edition, use the connections page. For the one-file edition tell your agent: run node ~/.apex/apex.mjs undo.</p></details></div>
-</section>
+  <section class="wrap chapter" id="clients">
+    <p class="eyebrow"><span>10</span>Compatibility and FAQ</p>
+    <h2><span>In the clients you already use.</span></h2>
+    <div class="split">
+      <dl class="where"><div><dt>Starts on every message</dt><dd>Claude Code, Codex, Antigravity, oh-my-pi, Gemini CLI</dd></div><div><dt>Follows rules, may miss a few</dt><dd>Cursor, Grok Build</dd></div><div><dt>Through a local tool</dt><dd>Claude desktop chat, with the Windows edition</dd></div><div><dt>Not supported</dt><dd>ChatGPT desktop chat, which has no interface for this</dd></div></dl>
+      <div class="faq">
+<details><summary>Will it change my model?</summary><p>No. The model you picked in the client always answers. The others only take a look and give advice.</p></details>
+<details><summary>Does it cost extra?</summary><p>It uses the subscriptions you are already signed in to and no metered APIs. Each vendor sets its own rules for going over a plan.</p></details>
+<details><summary>What if one message should stay private?</summary><p>Write &quot;answer alone&quot; or &quot;local only&quot; in the message and it will not start. You can also switch everything off at any time.</p></details>
+<details><summary>What do I have to approve?</summary><p>Check the command and its scope before approving. Codex hooks also require approval through /hooks.</p></details>
+<details><summary>How do I undo it?</summary><p>In the Windows edition, use the connections page. For the one-file edition tell your agent: run node ~/.apex/apex.mjs undo.</p></details></div>
+    </div>
+  </section>
 
-<section class="end">
-<img class="burst" src="burst.webp" width="1600" height="1000" loading="lazy" alt="">
-<h2><span>Every message,</span> <span>double-checked.</span></h2>
-<div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a><button class="btn two" data-copy="Copied. Send it to your agent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy the setup prompt</span></button></div>
-<a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">Release notes and checksum<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
-</section>
+  <section class="wrap closing">
+    <div><h2><span>Start with rules.</span> <span>Add models as needed.</span></h2>
+      <div class="go">
+        <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>Get AGENTS.md</a>
+        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Download for Windows</a>
+      </div>
+      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">Release notes and checksum<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+    <img src="poster.webp?v=copper" width="1600" height="1000" loading="lazy" alt="">
+  </section>
+  <p role="status" id="notice" data-failure="Text selected. Copy it manually."></p>
 </main>
-<footer><a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--tier)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a><div><a href="https://j0912hq7-labs.github.io/j0912hq7-Labs/en.html">Portfolio</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/issues">Feedback</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/NOTICE.md">Sources and licences</a></div></footer>
+<footer class="wrap"><a class="brand" href="#main"><svg viewBox="0 0 48 40" fill="none" aria-hidden="true"><path fill="var(--copper)" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg><b>Apex Dispatch</b></a><div><a href="https://j0912hq7-labs.github.io/j0912hq7-Labs/en.html">Portfolio</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/issues">Feedback</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/blob/main/NOTICE.md">Sources and licences</a></div></footer>
 <dialog id="viewer" aria-label="The clients page of Apex Dispatch 3.0 with the main model and a switch for every client"><form method="dialog"><button class="round" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><img src="manager.webp" alt="The clients page of Apex Dispatch 3.0 with the main model and a switch for every client" loading="lazy"></dialog>
 </body>
 </html>

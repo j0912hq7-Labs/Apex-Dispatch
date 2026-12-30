@@ -1,43 +1,135 @@
-import {grade,clean} from './core.js';
-import {stage} from './scene.js';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,lang=root.lang;
-const SEATS={S:1,M:2,L:3,XL:4},calm=matchMedia('(prefers-reduced-motion: reduce)');
-let scene=null;try{scene=stage($('#stage'),{onReady:()=>$('.stage').classList.add('live')})}catch(e){console.warn('scene off:',e.message)}
-if(!scene)$('#motion').hidden=true;
+import { grade, clean } from './core.js';
+import { stage } from './scene.js?v=copper';
 
-// hero: the product's own grading, live
-const line=$('#line'),samples=JSON.parse(line.dataset.samples);let last='',own=false,timer=0;
-function show(text){const g=grade(text);$('#tier').textContent=g;$('#seats').textContent=SEATS[g];$$('#grade .dots i').forEach((d,i)=>d.classList.toggle('on',i<SEATS[g]));if(g!==last){root.dataset.tier=g;scene?.grade(g);last=g}}
-function mine(){if(own)return;own=true;clearTimeout(timer);$('#grade').setAttribute('aria-live','polite')}
-line.addEventListener('focus',()=>{if(!own){mine();line.select()}});
-line.addEventListener('input',()=>{mine();show(line.value)});
-function play(i){if(own)return;const s=samples[i%samples.length];let n=0;
- if(calm.matches){line.value=s;show(s);return}
- (function type(){if(own)return;line.value=s.slice(0,++n);if(n<s.length)timer=setTimeout(type,46);else{show(s);timer=setTimeout(()=>play(i+1),3600)}})()}
-const forced=new URLSearchParams(location.search).get('still');
-if(forced){own=true;const s=samples[{S:0,M:1,L:2,XL:3}[forced]??3];line.value=s;show(s);scene?.still(Number(new URLSearchParams(location.search).get('t'))||2.2);globalThis.apexScene=scene;root.classList.add('still')}
-else play(2);
-if(scene&&!scene.playing){const b=$('#motion');b.classList.add('off');b.setAttribute('aria-label',b.dataset.play)}
-$('#motion').addEventListener('click',e=>{const b=e.currentTarget,on=scene.toggle();b.setAttribute('aria-label',on?b.dataset.pause:b.dataset.play);b.classList.toggle('off',!on);if(!on)mine()});
+const find = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const root = document.documentElement;
+const motion = find('#motion');
+const unfold = find('#unfold');
 
-// copy the one prompt
-const prompt=$('#prompt').textContent;
-$$('[data-copy]').forEach(b=>{const label=b.querySelector('span'),old=label.textContent;b.addEventListener('click',async()=>{
- const target=(b.dataset.copyTarget?$(b.dataset.copyTarget):null)||$('#prompt'),text=target.textContent;
- try{await navigator.clipboard.writeText(text)}catch{const r=document.createRange();r.selectNodeContents(target);const s=getSelection();s.removeAllRanges();s.addRange(r);if(!document.execCommand('copy')){target.scrollIntoView();return}s.removeAllRanges()}
- label.textContent=b.dataset.copy;b.classList.add('ok');setTimeout(()=>{label.textContent=old;b.classList.remove('ok')},2600)})});
+try {
+  const scene = stage(find('#stage'), { onReady: () => find('.stage').classList.add('live') });
+  if (scene) {
+    const updateMotion = () => {
+      motion.classList.toggle('off', !scene.playing);
+      motion.setAttribute('aria-label', scene.playing ? motion.dataset.pause : motion.dataset.play);
+    };
+    motion.addEventListener('click', () => { scene.toggle(); updateMotion(); });
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateMotion);
+    const swatches = all('[data-finish]');
+    swatches.forEach(button => button.addEventListener('click', () => {
+      scene.finish(button.dataset.finish);
+      swatches.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
+    }));
+    unfold.addEventListener('click', () => {
+      const expanded = unfold.getAttribute('aria-pressed') !== 'true';
+      unfold.setAttribute('aria-pressed', String(expanded));
+      unfold.querySelector('span').textContent = expanded ? unfold.dataset.join : unfold.dataset.open;
+      scene.unfold(expanded);
+    });
+    if (new URLSearchParams(location.search).has('still')) {
+      scene.still(1.4, { open: .26, turn: -.14 });
+    }
+    updateMotion();
+  }
+} catch (error) {
+  console.warn('Static poster:', error.message);
+}
 
-// calls for a hundred messages
-const hard=$('#hard');function calls(){const n=+hard.value,c=100+2*n;$('#hardOut').value=n;$('#calls').value=c;$('.us').style.setProperty('--w',c/4+'%');hard.style.setProperty('--v',n+'%');$('#less').textContent=Math.round((400-c)/4)+'%'}
-hard.addEventListener('input',calls);calls();
+const line = find('#line');
+const samples = JSON.parse(line.dataset.samples);
+const tiers = all('[data-level]');
+const providers = { S: 1, M: 2, L: 3, XL: 4 };
+function updateTier() {
+  const level = grade(line.value);
+  root.dataset.tier = level;
+  find('#tier').textContent = level;
+  find('#seats').textContent = providers[level];
+  tiers.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.level === level)));
+}
+line.addEventListener('input', updateTier);
+line.addEventListener('focus', () => line.select());
+tiers.forEach((button, index) => button.addEventListener('click', () => {
+  line.value = samples[index];
+  updateTier();
+}));
+line.value = samples[2];
+updateTier();
 
-// the guard, live
-const gate=$('.gate'),say=JSON.parse(gate.dataset.say),ex=JSON.parse(gate.dataset.ex),ask=$('#ask'),tabs=$$('.tabs button');
-function check(){const r=clean(ask.value),v=$('#verdict'),[b,c]=[v.querySelector('b'),v.querySelector('code')];
- v.dataset.kind=r.error?'stop':r.masked?'mask':'ok';b.textContent=r.error?say[r.error]:r.masked?say.mask.replace('{n}',r.masked):say.ok;c.textContent=r.masked?r.text:''}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));ask.value=ex[i];check()}));
-ask.addEventListener('input',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed','false'));check()});check();
+const config = find('#md-config').textContent.trimEnd() + '\n';
+find('.file-save').href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(config);
+const notice = find('#notice');
+let timeout;
+all('[data-copy]').forEach(button => {
+  const target = find(button.dataset.copyTarget || '#prompt');
+  button.addEventListener('click', async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(target.textContent);
+      ok = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { ok = document.execCommand('copy'); } catch {}
+      if (ok) selection.removeAllRanges();
+      else target.scrollIntoView({ block: 'center' });
+    }
+    clearTimeout(timeout);
+    notice.textContent = ok ? button.dataset.copy : notice.dataset.failure;
+    timeout = setTimeout(() => { notice.textContent = ''; }, 2800);
+  });
+});
 
-const viewer=$('#viewer');$('#expand').addEventListener('click',()=>viewer.showModal());viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.35});$$('.race').forEach(x=>seen.observe(x));
-$$('.langs a').forEach(a=>{const base=a.getAttribute('href'),keep=()=>{a.href=base+location.hash};addEventListener('hashchange',keep);keep()});
+const slider = find('#hard');
+function estimate() {
+  const hard = Number(slider.value);
+  const calls = (100 - hard) + 3 * hard;
+  find('#hardOut').value = hard;
+  find('#calls').value = calls;
+  find('.us').style.setProperty('--w', calls / 4 + '%');
+  find('#less').textContent = Math.round((400 - calls) / 4) + '%';
+}
+slider.addEventListener('input', estimate);
+estimate();
+
+const gate = find('.gate');
+const labels = JSON.parse(gate.dataset.say);
+const examples = JSON.parse(gate.dataset.ex);
+const ask = find('#ask');
+const verdict = find('#verdict');
+const tabs = all('.tabs button');
+function check(index = -1) {
+  tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  const result = clean(ask.value);
+  verdict.dataset.kind = result.error ? 'stop' : result.masked ? 'mask' : 'ok';
+  verdict.querySelector('b').textContent = result.error ? labels[result.error] :
+    result.masked ? labels.mask.replace('{n}', result.masked) : labels.ok;
+  verdict.querySelector('code').textContent = result.masked ? result.text : '';
+}
+tabs.forEach((button, index) => button.addEventListener('click', () => {
+  ask.value = examples[index];
+  check(index);
+}));
+ask.addEventListener('input', () => check());
+check(0);
+
+const viewer = find('#viewer');
+find('#expand').addEventListener('click', () => viewer.showModal());
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+
+const languages = all('.langs a');
+const sections = [...document.querySelectorAll('main > section[id]')];
+function syncLanguage() {
+  const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .37).at(-1);
+  const hash = current ? '#' + current.id : '';
+  for (const link of languages) if (link.hash !== hash) link.hash = hash;
+}
+for (const link of languages) {
+  link.hash = location.hash;
+  for (const event of ['focus', 'pointerenter', 'pointerdown', 'click']) link.addEventListener(event, syncLanguage);
+}
+addEventListener('scrollend', syncLanguage);
+addEventListener('hashchange', () => { for (const link of languages) link.hash = location.hash; });

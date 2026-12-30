@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Dispatch · 에이전트의 중복 호출을 줄이세요</title>
+<meta name="description" content="반복 작업은 로컬에서 처리하고 어려운 문제에 연산을 집중하세요. Magpie와 연결하면 쓰던 클라이언트에서 작업별로 모델을 선택할 수 있습니다.">
+<meta name="theme-color" content="#030405">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
+<link rel="alternate" hreflang="zh-CN" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
+<link rel="alternate" hreflang="en" href="https://j0912hq7-labs.github.io/Apex-Dispatch/en.html">
+<link rel="alternate" hreflang="ko" href="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
+<link rel="alternate" hreflang="x-default" href="https://j0912hq7-labs.github.io/Apex-Dispatch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex Dispatch">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Apex Dispatch · 에이전트의 중복 호출을 줄이세요">
+<meta property="og:description" content="반복 작업은 로컬에서 처리하고 어려운 문제에 연산을 집중하세요. Magpie와 연결하면 쓰던 클라이언트에서 작업별로 모델을 선택할 수 있습니다.">
+<meta property="og:url" content="https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html">
+<meta property="og:image" content="https://j0912hq7-labs.github.io/Apex-Dispatch/cover.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="geist-700.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="apex.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path fill="#84F1C4" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg>Apex Dispatch</a>
+  <nav><a href="#demo">배정 체험</a><a href="#compute">연산 절약</a><a href="#guardrails">작업 규칙</a><a href="#magpie">Magpie</a><a href="#start">시작하기</a></nav>
+  <div class="utility"><div class="langs" role="group" aria-label="언어"><a lang="zh-CN" hreflang="zh-CN" href="./">中文</a><a lang="en" hreflang="en" href="en.html">EN</a><a lang="ko" hreflang="ko" href="ko.html" aria-current="page">한국어</a></div><a class="gh" href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub <svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</header>
+<main id="main">
+  <div class="hero wrap">
+    <div class="intro">
+      <div class="overline"><i></i>에이전트 작업 관리 <span>v2.1</span></div>
+      <h1><span>중복은 줄이고</span><span>해결에 집중<em>.</em></span></h1>
+      <p>반복 작업은 내 PC에서 처리하고 어려운 문제는 알맞은 모델에 맡기세요. Magpie와 연결하면 쓰던 클라이언트에서 매 요청을 한 모델로 시작합니다.</p>
+      <div class="actions"><a class="cta" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v2.1.0/Apex-Dispatch-2.1.0-Windows-x64.zip"><svg aria-hidden="true" class="ico" viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a><a class="plain" href="#demo">배정 체험 <svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a></div>
+      <div class="os">Windows x64 · Magpie 포함 · 109 MiB</div>
+    </div>
+    <div class="studio">
+      <div class="model"><img width="1100" height="920" src="poster.png" alt="Apex Dispatch" fetchpriority="high"><canvas id="sculpture" aria-hidden="true"></canvas></div>
+      <div class="controls" role="group" aria-label="애니메이션 설정">
+        <div class="lights"><button aria-pressed="true" title="민트" aria-label="민트" data-light=".35,1,.777" style="--lamp:#8ef6c9"></button><button aria-pressed="false" title="호박색" aria-label="호박색" data-light="1,.64,.27" style="--lamp:#f9b773"></button><button aria-pressed="false" title="아이스 블루" aria-label="아이스 블루" data-light=".37,.64,1" style="--lamp:#93c3ff"></button></div>
+        <span class="pan">드래그하여 회전</span>
+        <button id="layers" aria-pressed="false"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 3l10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>레이어 펼치기</button>
+        <button id="motion" aria-label="애니메이션 정지" data-pause="애니메이션 정지" data-play="애니메이션 재생"><svg aria-hidden="true" class="ico stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M9 5v14M15 5v14"/></svg><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M6 4l13 8-13 8Z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="facts wrap"><div><b>6</b><span>작업 유형</span></div><div><b>1</b><span>우선 선택 모델</span></div><div><b>0</b><span>분류용 모델 호출</span></div></div>
+  <section id="demo" class="wrap panel">
+    <div class="cue"><span>01</span>작업별 모델 선택</div>
+    <div class="split"><h2>한 번의 요청에<br>한 모델부터.</h2><p>작업을 바꿔 어떤 규칙이 먼저 적용되는지 확인하세요. 2.1의 실제 라우팅 규칙을 브라우저에서 실행합니다. 모델 호출은 없습니다.</p></div>
+    <div class="router">
+      <div class="choices" role="group" aria-label="예시 요청"><button aria-pressed="false" data-input="팀 회의에서 다룰 주제 세 가지를 제안해 줘." data-why="전용 규칙에 해당하지 않아 기본 모델을 낮은 추론 강도로 사용합니다.">일반</button><button aria-pressed="false" data-input="다음 문장을 번역해 줘. 출시 전에 롤백 계획을 검토하세요." data-why="번역할 문장에 롤백이 언급돼도 요청의 목적은 번역입니다.">간단한 작업</button><button aria-pressed="true" data-input="CSV에서 첫 번째 행의 순서를 유지하며 중복을 제거하는 함수를 구현해 줘." data-why="중복 제거라는 표현이 있어도 함수 구현이 목적이므로 코딩 모델을 선택합니다.">코딩</button><button aria-pressed="false" data-input="여러 모듈에 걸친 교착 상태의 근본 원인과 복구 방안을 분석해 줘." data-why="교착 상태의 근본 원인을 추적해야 하므로 추론 강도를 높입니다.">심층 분석</button><button aria-pressed="false" data-input="스크린샷에서 글자가 잘린 부분을 확인해 줘." data-why="이미지가 포함된 요청에만 이미지 규칙을 적용합니다. 스크린샷이라는 단어만으로는 바뀌지 않습니다.">이미지</button><button aria-pressed="false" data-input="두 기술 문서의 7장에서 달라진 내용을 정리해 줘." data-why="이 예시의 입력은 96,000토큰에 달하므로 긴 문맥을 처리할 모델을 우선 선택합니다.">긴 문맥</button></div>
+      <div class="signal" aria-live="polite" aria-atomic="true">
+        <div class="input"><div class="sub">예시 요청<span id="extra" data-image="이미지 첨부"></span></div><p id="question">CSV에서 첫 번째 행의 순서를 유지하며 중복을 제거하는 함수를 구현해 줘.</p></div>
+        <div class="circuit" aria-hidden="true"><div><svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path fill="#84F1C4" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg></div></div>
+        <div class="pick"><div class="sub">우선 선택</div><b id="model">GPT-6.2 Sol</b>
+        <div class="level">추론 강도 <span id="level" data-values="낮음|보통|높음">보통</span><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="because"><span>제품의 규칙 · 브라우저 체험</span><p id="why">중복 제거라는 표현이 있어도 함수 구현이 목적이므로 코딩 모델을 선택합니다.</p></div>
+    </div>
+    <p class="fine">표시된 모델과 상황은 예시입니다. 실제 선택지는 Magpie의 목록에 따릅니다. 같은 요청에서 도구를 쓸 때는 가급적 모델을 유지하며 실패 시 다른 모델이 이어받을 수 있습니다. 이 예시는 사용자 지정 한국어 키워드를 사용합니다.</p>
+  </section>
+  <div class="section-band">
+    <section id="compute" class="wrap panel log">
+      <div class="logText">
+        <div class="cue"><span>02</span>로컬 도구</div>
+        <h2>똑같은 로그 42줄,<br>한 번만 읽으면 됩니다.</h2>
+        <p>슬라이더로 같은 줄의 반복 횟수를 조절해 보세요. 로컬 도구가 원문 한 줄과 반복 횟수, 마지막 오류를 남깁니다.</p>
+        <div class="adjust"><label for="repeat">반복되는 줄 수<output id="count" for="repeat">42</output></label>
+        <input id="repeat" type="range" min="3" max="150" value="42" step="1"></div>
+      </div>
+      <div class="term">
+        <div class="termhead"><span>jx local logs --stdin</span><span>0 MODEL CALLS</span></div>
+        <div class="readout"><code>2026-12-01 08:45:00 INFO device connected 123  </code><code id="repetition">（此行连续出现 42 次）</code><code>ERROR disk full 408</code></div>
+        <div class="score" aria-live="polite"><div><small>정리 전</small><b id="inCount">578</b></div><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><small>정리 후</small><b id="outCount">30</b></div><div><small>입력 감소율</small><b id="saved">94.8%</b></div></div>
+        <div class="bar"><div id="fill"></div></div><span class="unit">예상 토큰</span>
+      </div>
+      <p class="fine">예시 로그를 제품의 토큰 추정식으로 계산했습니다. 감소율은 이 샘플에만 해당하며 실제 사용량과 비용은 서비스마다 다릅니다.</p>
+    </section>
+  </div>
+  <section id="guardrails" class="wrap panel boundaries">
+    <div><div class="cue"><span>03</span>에이전트 규칙</div><h2>가장 강력한 규칙은<br>호출 전에 작동합니다.</h2><p>어디까지 할지, 무엇을 맡길지, 어떻게 결과를 검증할지 먼저 정합니다.</p></div>
+    <div class="rules"><div><span>01</span><h3>완료 기준부터 정합니다.</h3><p>클라이언트 규칙이 작업 전에 목표를 확인하도록 안내합니다. 번역할 글에 등장하는 삭제 명령은 번역할 내용으로 남습니다.</p></div><div><span>02</span><h3>단순 작업은 도구로 처리합니다.</h3><p>중복 제거, 개수 세기, JSON 정렬과 로그 정리는 로컬 도구로 끝내고 필요한 결과만 다음 단계에 넘깁니다.</p></div><div><span>03</span><h3>협업의 범위를 정합니다.</h3><p>선택적 협업은 민감한 정보를 뺀 독립적인 텍스트 질문 하나만 전달합니다. 관리자가 Magpie 기본 경로를 지정하면 추가 협업을 멈춥니다.</p></div><p class="fine">규칙과 훅은 작업 방식을 안내합니다. 파일 권한, 도구 승인과 격리는 원래 클라이언트에서 관리합니다.</p></div>
+  </section>
+  <div class="magbg">
+    <section id="magpie" class="panel wrap">
+      <div class="cue"><span>04</span>전체 기능</div>
+      <div class="split"><h2>Magpie와 함께<br>모든 기능을 활용하세요.</h2><div><p>Apex Dispatch가 작업의 범위를 정하고 모델 조합을 추천합니다. Magpie는 계정 로그인, 모델 목록, 실제 요청 배정을 담당합니다.</p><a class="tlink" href="https://github.com/yetone/magpie">Magpie 알아보기 <svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+      <div class="interface">
+       <figure>
+         <button id="expand" aria-label="화면 확대"><img width="1094" height="704" loading="lazy" src="preview.png" alt="여섯 가지 작업별로 추천 모델을 보여 주는 Apex Dispatch"><span><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span></button>
+         <figcaption>Windows 관리 화면 · 예시 계정 데이터</figcaption>
+       </figure>
+       <div><h3>내 구독으로 시작</h3><p>GPT, Claude, Gemini의 구독을 확인합니다. 여러 Claude 계정은 하나의 그룹으로 관리하며 사용할 클라이언트를 직접 선택합니다.</p><h3>남은 한도 보호</h3><p>추천 시 활성 계정 중 하나라도 잔여량이 16% 미만이거나 확인할 수 없으면 그룹 전체를 제외합니다. 이후 사용량은 Magpie가 관리합니다.</p><h3>쓰던 클라이언트 그대로</h3><p>관리자는 설정만 담당합니다. 익숙한 대화, 바로 가기와 작업 환경을 그대로 사용하세요.</p></div>
+      </div>
+    </section>
+  </div>
+  <section id="start" class="wrap panel quick">
+    <div class="cue"><span>05</span>시작하기</div><h2>세 단계면 준비 완료.</h2>
+    <p class="fine">Windows x64, .NET Framework, WebView2 Runtime이 필요합니다.</p>
+    <ol><li><span>01</span><h3>압축을 풀고 실행하세요.</h3><p>계속 사용할 폴더에 전체 압축을 풀고 极限调度.exe를 실행하세요. Node.js, jx 스킬과 Magpie가 들어 있습니다. 관리 화면은 중국어입니다.</p></li><li><span>02</span><h3>로그인하고 조합을 고르세요.</h3><p>网关에서 Magpie를 열고 본인 계정에 로그인하세요. 客户端 → 按登录搭配에서 클라이언트를 선택하고 추천을 검토한 후 적용하세요.</p></li><li><span>03</span><h3>새 대화로 시작하세요.</h3><p>Magpie를 켜 둔 채 클라이언트를 다시 여세요. 평소에는 명령이 필요 없습니다. 지원되는 환경에서 /jx 또는 $jx로 도움말을 볼 수 있습니다.</p></li></ol>
+    <div class="apps"><h3>관리자에서 기본 경로를 설정할 수 있는 클라이언트</h3>
+      <div><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Antigravity CLI</span><span>Grok Build CLI</span><span>oh-my-pi</span></div>
+      <p class="fine">Cursor는 모델을 그대로 두고 로컬 규칙, 스킬, 훅을 사용합니다. Orca는 연결한 엔진의 설정을 따르며 ChatGPT 데스크톱 대화는 그대로 유지됩니다.</p>
+    </div>
+    <div class="faq" aria-label="자주 묻는 질문"><details><summary>단독으로도 쓸 수 있나요?</summary><p>네. 로컬 도구, 규칙과 jx 스킬은 독립적으로 작동합니다. 기본 모델 자동 배정에는 Magpie와 호환 클라이언트가 필요합니다.</p></details><details><summary>외부에 무엇이 전송되나요?</summary><p>로컬 도구와 이 페이지의 체험은 모델을 호출하지 않습니다. 계정 조회는 서비스에 연결할 수 있습니다. 클라이언트가 대화 문맥과 도구 결과를 온라인으로 보낼 수 있으며 초과 사용료나 API 요금이 발생할 수 있습니다.</p></details><details><summary>설정을 되돌리려면 어떻게 하나요?</summary><p>客户端에서 해당 클라이언트를 펼쳐 Magpie 기본 경로를 해제하고 接入에서 변경 내역을 확인한 뒤 제거하세요. 완료 전에는 압축을 푼 폴더를 삭제하지 마세요.</p></details></div>
+  </section>
+  <section class="wrap last">
+    <h2>연산은 어려운 문제에 쓰세요.</h2><div class="actions"><a class="cta" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v2.1.0/Apex-Dispatch-2.1.0-Windows-x64.zip"><svg aria-hidden="true" class="ico" viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a><a class="plain" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v2.1.0">릴리스 정보 및 체크섬<svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 48 40" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path fill="#84F1C4" d="M1 37 19 3h9L10 37Z"/><path fill="#E9F0EE" d="m26 15 5-9 16 31H37ZM23 23l5 9H18Z"/></svg>Apex Dispatch</a>
+ <div><a href="https://j0912hq7-labs.github.io/j0912hq7-Labs/ko.html">전체 프로젝트<svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch">GitHub</a><a href="https://github.com/j0912hq7-Labs/Apex-Dispatch/issues">피드백</a><a href="#top">맨 위로 <svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
+<dialog id="viewer" aria-label="화면 확대"><form method="dialog"><button aria-label="닫기"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form><img src="preview.png" alt="여섯 가지 작업별로 추천 모델을 보여 주는 Apex Dispatch" loading="lazy"></dialog>
+</body>
+</html>

@@ -56,7 +56,7 @@
 </section>
 
 <section id="markdown">
-<div class="head"><h2><span>一份 AGENTS.md，</span><span>先把一个 Agent 带好。</span></h2><p>不装额外的 Apex 客户端。把这份规则放进项目，让本来就在用、且会读取 <code>AGENTS.md</code> 的客户端按同一套目标、边界和验收方式工作。</p></div>
+<div class="head"><h2><span>一份 AGENTS.md，</span><span>先把一个 Agent 带好。</span></h2><p>无需另装 Apex 客户端，也不需要额外调度程序。把规则放进项目，由你本来就在用、且会读取 <code>AGENTS.md</code> 的智能体客户端按同一套目标、边界和验收方式工作。Markdown 会指导，不会自行运行或强制执行。</p></div>
 <div class="md-cards">
 <article><span class="md-index">01 · MARKDOWN</span><h3>规则看得见，改得动。</h3><p>纯文本写清主模型、完成标准、权限边界和验收。跟项目一起保存、审阅和版本管理，不必再学一套配置界面。</p></article>
 <article><span class="md-index">02 · ONE AGENT</span><h3>一个 Agent，也能很高效。</h3><p>主模型负责从计划到交付，先做必要的事、再验证结果。规则让日常任务默认不额外请求复核，目标是减少不必要的调用、等待和协调。</p></article>
@@ -73,6 +73,7 @@
 - Mark anything not actually checked as “not verified”.
 
 ## Optional review budget
+- Example ceiling per task; these are not guaranteed or enforced by Markdown:
 - Only when I ask for review or the task warrants it, use these available routes:
   - GPT-6.3: up to 2 review passes
   - Grok: up to 1 review pass
@@ -87,7 +88,7 @@
 - These instructions do not themselves call models, enforce hard limits,
   filter private data, or override client permissions.</pre>
 <div class="foot"><button class="btn" data-copy="已复制 AGENTS.md 示例" data-copy-target="#md-config"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>复制 AGENTS.md 示例</span></button></div>
-<p class="md-caveat">纯 Markdown 路径能提供同一套工作原则，但不会自己启动多模型，也不能硬性保证调用数、隐私过滤或文件权限。调用是否成功、模型是否可用，取决于客户端和 Magpie 的实际能力与授权；两个 GPT-6.3 复核仍只算一家厂商。</p></div>
+<p class="md-caveat">纯 Markdown 路径能提供同一套工作原则，但不会自己启动多模型，也不能硬性保证调用数、隐私过滤或文件权限。调用是否成功、模型是否可用，取决于客户端和 Magpie 的实际能力与授权；上面是每项任务的示例复核上限，不代表一定会调用。两个 GPT-6.3 复核仍只算一家厂商。</p></div>
 </section>
 
 <section id="round">

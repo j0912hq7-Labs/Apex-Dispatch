@@ -1,85 +1,42 @@
-import {compileGroup,previewGroup} from './rules.js';
+import {grade,clean} from './core.js';
+import {stage} from './scene.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,lang=root.lang;
+const SEATS={S:1,M:2,L:3,XL:4},calm=matchMedia('(prefers-reduced-motion: reduce)');
+let scene=null;try{scene=stage($('#stage'),{onReady:()=>$('.stage').classList.add('live')})}catch(e){console.warn('scene off:',e.message)}
+if(!scene)$('#motion').hidden=true;
 
-const get = id => document.getElementById(id);
-const language = document.documentElement.lang;
-const buttons = Array.from(document.querySelectorAll('.choices button'));
-const slots = {
-  base: 'codex/gpt-6-luna', fast: 'gemini/gemini-3.8-flash',
-  code: 'codex/gpt-6.2-sol', deep: 'codex/gpt-6.3-astra',
-  vision: 'codex/gpt-6.1-terra', long: 'gemini/gemini-3-pro'
-};
-const models = ['GPT-6 Luna','Gemini 3.8 Flash','GPT-6.2 Sol','GPT-6.3 Astra','GPT-6.1 Terra','Gemini 3 Pro'];
-const labels = Object.fromEntries(Object.values(slots).map((id,i) => [id,models[i]]));
-const config = {
-  id:'jx-demo', name:'Apex Dispatch', slots, strategy:'economy',
-  effort:true, lean:true, threshold:96000,
-  keywords:language === 'ko'
-    ? {fast:['번역해'], code:['함수를 구현'], deep:['교착 상태','근본 원인']}
-    : {deep:['架构设计','跨模块','根因','死锁','root cause','deadlock']}
-};
-const {group} = compileGroup(config);
-const levels = get('level').dataset.values.split('|');
-function selectTask(index, animate=true) {
-  const choice=buttons[index], text=choice.dataset.input;
-  const sample={text, images:index===4, tokens:index===5 ? config.threshold : 512};
-  const result=previewGroup(config,sample);
-  const effort=group.rules.find(rule=>!rule.compact && rule.use===result.model)?.useEffort;
-  const intensity=['low','medium','high'].indexOf(effort);
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
-  get('question').textContent=text;
-  get('extra').textContent=sample.images?get('extra').dataset.image:index===5?'96,000 tokens':'';
-  get('model').textContent=labels[result.model];
-  get('model').dataset.slot=result.slot;
-  get('level').textContent=levels[intensity];
-  get('level').parentElement.dataset.n=intensity+1;
-  get('why').textContent=choice.dataset.why;
-  if(animate) {
-    const signal=document.querySelector('.signal');
-    signal.classList.remove('fire');
-    void signal.offsetWidth;
-    signal.classList.add('fire');
-  }
-}
-buttons.forEach((b,i)=>b.addEventListener('click',()=>selectTask(i)));
-selectTask(2,false);
+// hero: the product's own grading, live
+const line=$('#line'),samples=JSON.parse(line.dataset.samples);let last='',own=false,timer=0;
+function show(text){const g=grade(text);$('#tier').textContent=g;$('#seats').textContent=SEATS[g];$$('#grade .dots i').forEach((d,i)=>d.classList.toggle('on',i<SEATS[g]));if(g!==last){root.dataset.tier=g;scene?.grade(g);last=g}}
+function mine(){if(own)return;own=true;clearTimeout(timer);$('#grade').setAttribute('aria-live','polite')}
+line.addEventListener('focus',()=>{if(!own){mine();line.select()}});
+line.addEventListener('input',()=>{mine();show(line.value)});
+function play(i){if(own)return;const s=samples[i%samples.length];let n=0;
+ if(calm.matches){line.value=s;show(s);return}
+ (function type(){if(own)return;line.value=s.slice(0,++n);if(n<s.length)timer=setTimeout(type,46);else{show(s);timer=setTimeout(()=>play(i+1),3600)}})()}
+const forced=new URLSearchParams(location.search).get('still');
+if(forced){own=true;const s=samples[{S:0,M:1,L:2,XL:3}[forced]??3];line.value=s;show(s);scene?.still(Number(new URLSearchParams(location.search).get('t'))||2.2);globalThis.apexScene=scene;root.classList.add('still')}
+else play(2);
+if(scene&&!scene.playing){const b=$('#motion');b.classList.add('off');b.setAttribute('aria-label',b.dataset.play)}
+$('#motion').addEventListener('click',e=>{const b=e.currentTarget,on=scene.toggle();b.setAttribute('aria-label',on?b.dataset.pause:b.dataset.play);b.classList.toggle('off',!on);if(!on)mine()});
 
-// Same synthetic CRLF sample and length estimator as the Windows jx tool.
-const slider=get('repeat'), heading=document.querySelector('.log h2');
-const headingText=heading.innerHTML;
-const line='2026-12-01 08:45:00 INFO device connected 123  \r\n';
-const error='ERROR disk full 408\r\n';
-function estimate(s) {
-  let cjk=0;
-  for(let i=0;i<s.length;i++){
-    const code=s.charCodeAt(i);
-    if(code>=0x2e80 && code<=0x9fff)cjk++;
-  }
-  return Math.ceil(cjk*1.1+(s.length-cjk)/3.6);
-}
-function logs() {
-  const n=Number(slider.value), note='（此行连续出现 '+n+' 次）';
-  const before=estimate(line.repeat(n)+error);
-  const after=estimate(line+note+'\r\n'+error);
-  const saved=((1-after/before)*100).toFixed(1)+'%';
-  heading.innerHTML=headingText.replace('42',String(n));
-  slider.style.setProperty('--v',100*(n-slider.min)/(slider.max-slider.min)+'%');
-  get('count').value=n;
-  get('repetition').textContent=note;
-  get('inCount').textContent=before.toLocaleString(language);
-  get('outCount').textContent=after.toLocaleString(language);
-  get('saved').textContent=saved;
-  get('fill').style.width=saved;
-}
-slider.addEventListener('input',logs);
-logs();
+// copy the one prompt
+const prompt=$('#prompt').textContent;
+$$('[data-copy]').forEach(b=>{const label=b.querySelector('span'),old=label.textContent;b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(prompt)}catch{const r=document.createRange();r.selectNodeContents($('#prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);if(!document.execCommand('copy')){$('#paste').scrollIntoView();return}s.removeAllRanges()}
+ label.textContent=b.dataset.copy;b.classList.add('ok');setTimeout(()=>{label.textContent=old;b.classList.remove('ok')},2600)})});
 
-const modal=get('viewer');
-get('expand').addEventListener('click',()=>modal.showModal());
-modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-for(const link of document.querySelectorAll('.langs a')){
-  const href=link.getAttribute('href');
-  const rememberSection=()=>{link.href=href+location.hash};
-  window.addEventListener('hashchange',rememberSection);
-  rememberSection();
-}
+// calls for a hundred messages
+const hard=$('#hard');function calls(){const n=+hard.value,c=100+2*n;$('#hardOut').value=n;$('#calls').value=c;$('.us').style.setProperty('--w',c/4+'%');hard.style.setProperty('--v',n+'%');$('#less').textContent=Math.round((400-c)/4)+'%'}
+hard.addEventListener('input',calls);calls();
 
+// the guard, live
+const gate=$('.gate'),say=JSON.parse(gate.dataset.say),ex=JSON.parse(gate.dataset.ex),ask=$('#ask'),tabs=$$('.tabs button');
+function check(){const r=clean(ask.value),v=$('#verdict'),[b,c]=[v.querySelector('b'),v.querySelector('code')];
+ v.dataset.kind=r.error?'stop':r.masked?'mask':'ok';b.textContent=r.error?say[r.error]:r.masked?say.mask.replace('{n}',r.masked):say.ok;c.textContent=r.masked?r.text:''}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));ask.value=ex[i];check()}));
+ask.addEventListener('input',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed','false'));check()});check();
+
+const viewer=$('#viewer');$('#expand').addEventListener('click',()=>viewer.showModal());viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.35});$$('.race').forEach(x=>seen.observe(x));
+$$('.langs a').forEach(a=>{const base=a.getAttribute('href'),keep=()=>{a.href=base+location.hash};addEventListener('hashchange',keep);keep()});

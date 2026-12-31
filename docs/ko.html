@@ -37,7 +37,7 @@
 <main id="main">
   <section class="wrap hero">
     <div class="intro">
-      <p class="eyebrow"><span>Apex Dispatch</span>v3.0.1</p>
+      <p class="eyebrow"><span>Apex Dispatch</span>v3.0.2</p>
       <h1><span>모델 하나,</span> <span>에이전트 하나.</span></h1>
       <p class="lede">사용 중인 클라이언트가 <strong>AGENTS.md</strong>를 읽을 수 있다면 Apex를 따로 설치할 필요가 없습니다. 목표와 완료 기준을 적으면 선택한 모델이 실행과 검증을 맡습니다.</p>
       <div class="go">
@@ -240,8 +240,8 @@ GPT-6.3이 두 번 검토해도 제공사는 한 곳으로 계산한다. 검토 
       <h2><span>자동 분류가 필요하면</span> <span>실행 도구를 설치하세요.</span></h2>
       <p>Windows 버전에는 관리 앱이 포함됩니다. Node.js가 있다면 아래 설치 요청문을 에이전트에게 보내도 됩니다. 변경 내용을 확인한 후에 승인하세요. Markdown만 쓰는 경우 이 단계는 건너뛰세요.</p>
       <p class="install-note">설치형 도구는 기본적으로 일상적인 작업을 포함해 조건에 맞는 메시지마다 검토를 요청합니다. 위 예시의 작업당 2 / 1 / 1회 상한을 자동으로 누적 관리하지 않습니다. 에이전트 하나만 사용하려면 AGENTS.md만 설정하세요.</p>
-      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a><a class="btn ghost" href="#clients">지원 클라이언트 보기 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
-      <small>Windows x64 · 3.0.1 · 102 MiB · Magpie 포함</small>
+      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.2/Apex-Dispatch-3.0.2-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a><a class="btn ghost" href="#clients">지원 클라이언트 보기 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+      <small>Windows x64 · 3.0.2 · 102 MiB · Magpie 포함</small>
     </div>
     <div class="editor">
       <div class="prompt"><pre id="prompt" tabindex="0">이 컴퓨터에 파일 하나로 된 Apex Dispatch를 설정해 주세요. 설정한 뒤에도 답은 제가 클라이언트에서 고른 모델이 하고, 메시지 난이도에 따라 다른 회사 모델이 먼저 살펴보게 해 주세요.
@@ -267,6 +267,7 @@ GPT-6.3이 두 번 검토해도 제공사는 한 곳으로 계산한다. 검토 
 <details><summary>돈이 더 드나요?</summary><p>이미 로그인한 구독 한도를 쓰고 종량제 API는 쓰지 않습니다. 구독을 넘겼을 때의 규칙은 각 회사가 정합니다.</p></details>
 <details><summary>한 메시지만 따로 묻고 싶다면?</summary><p>메시지에 “혼자 답해 줘”나 “로컬에서만”이라고 쓰면 작동하지 않습니다. 언제든 전체를 끌 수도 있습니다.</p></details>
 <details><summary>처음에 무엇을 허용하나요?</summary><p>명령과 권한 범위를 확인한 뒤 승인 여부를 결정하세요. Codex의 훅은 /hooks에서 별도로 승인해야 합니다.</p></details>
+<details><summary>Magpie에서 라우팅 그룹을 골라도 내 계정이 남나요?</summary><p>ChatGPT, Codex, Grok Build CLI는 그대로입니다. Claude Code는 고른 뒤 관리자에서 接回账号(계정 되돌리기)를 누르세요. Claude 데스크톱과 Antigravity에는 고르지 마세요. 게이트웨이가 내 계정 자리를 차지합니다. 이미 골랐다면 Magpie에서 연결을 끊고 다시 열면 돌아옵니다. 라우팅 그룹은 선택 사항이라 없어도 검토가 작동합니다.</p></details>
 <details><summary>어떻게 되돌리나요?</summary><p>Windows판은 연결 화면에서 되돌립니다. 파일 하나로 된 판은 에이전트에게 node ~/.apex/apex.mjs undo 를 실행해 달라고 하세요.</p></details></div>
     </div>
   </section>
@@ -275,9 +276,9 @@ GPT-6.3이 두 번 검토해도 제공사는 한 곳으로 계산한다. 검토 
     <div><h2><span>규칙부터 정하고</span> <span>필요할 때 모델을 추가하세요.</span></h2>
       <div class="go">
         <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>AGENTS.md 받기</a>
-        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a>
+        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.2/Apex-Dispatch-3.0.2-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows용 다운로드</a>
       </div>
-      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">릴리스 노트와 체크섬<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.2">릴리스 노트와 체크섬<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
     </div>
     <img src="poster.webp?v=copper" width="1600" height="1000" loading="lazy" alt="">
   </section>

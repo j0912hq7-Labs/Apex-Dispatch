@@ -37,7 +37,7 @@
 <main id="main">
   <section class="wrap hero">
     <div class="intro">
-      <p class="eyebrow"><span>极限调度</span>v3.0.1</p>
+      <p class="eyebrow"><span>极限调度</span>v3.0.2</p>
       <h1><span>一个模型，</span> <span>一个 Agent。</span></h1>
       <p class="lede">只要现有工具能读取 <strong>AGENTS.md</strong>，就无需另装 Apex。写清任务目标和验收标准，让你选的模型完成工作并验证结果。</p>
       <div class="go">
@@ -240,8 +240,8 @@ GPT-6.3 复核两轮仍算一家。建议只作参考，由主模型核对证据
       <h2><span>要自动调度？</span> <span>再装运行程序。</span></h2>
       <p>Windows 版带图形管理器。已有 Node.js 的用户也可以复制下方指令，交给自己的 Agent，先预览改动，确认后再安装。只用项目规则可跳过这一步。</p>
       <p class="install-note">安装版默认对每条符合条件的消息发起复核，普通任务也可能调用其他模型。它不会按任务累计上面的 2 / 1 / 1 上限。只想用一个 Agent，保留纯 AGENTS.md 配置即可。</p>
-      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a><a class="btn ghost" href="#clients">查看支持的客户端 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
-      <small>Windows x64 · 3.0.1 · 102 MiB · 内含 Magpie</small>
+      <div class="go"><a class="btn" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.2/Apex-Dispatch-3.0.2-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a><a class="btn ghost" href="#clients">查看支持的客户端 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+      <small>Windows x64 · 3.0.2 · 102 MiB · 内含 Magpie</small>
     </div>
     <div class="editor">
       <div class="prompt"><pre id="prompt" tabindex="0">请在这台电脑上帮我装好「极限调度」一键版。装完以后，每条消息仍由我在客户端里选的模型作答，再按难度自动请别家模型看一眼。
@@ -267,6 +267,7 @@ GPT-6.3 复核两轮仍算一家。建议只作参考，由主模型核对证据
 <details><summary>会多花钱吗？</summary><p>用的是你自己已经登录的订阅额度，不走按量付费接口。订阅本身的超额规则由各家决定。</p></details>
 <details><summary>某一句不想让别家看？</summary><p>在消息里写“单独回答”或“只在本机”，这一句就不触发。也可以随时整个关掉。</p></details>
 <details><summary>第一次要点什么？</summary><p>先核对命令和权限范围，再决定是否允许。Codex 的钩子还需通过 /hooks 核准。</p></details>
+<details><summary>在 Magpie 里选了路由组，账号还在吗？</summary><p>ChatGPT、Codex 和 Grok Build CLI 还在。Claude Code 选好后，在管理器里点“接回账号”。Claude 桌面版和 Antigravity 不要选，网关会顶掉它们的账号。已经选了，在 Magpie 里断开，再重开客户端，账号就回来。路由组是可选的，不选也会触发复核。</p></details>
 <details><summary>怎么撤回？</summary><p>Windows 版在“接入”页撤回。一键版对智能体说一句：运行 node ~/.apex/apex.mjs undo。</p></details></div>
     </div>
   </section>
@@ -275,9 +276,9 @@ GPT-6.3 复核两轮仍算一家。建议只作参考，由主模型核对证据
     <div><h2><span>先写规则。</span> <span>需要时再加模型。</span></h2>
       <div class="go">
         <a class="btn" href="#markdown"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 4h4"/></svg>获取 AGENTS.md</a>
-        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a>
+        <a class="btn ghost" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.2/Apex-Dispatch-3.0.2-Windows-x64.zip"><svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>下载 Windows 版</a>
       </div>
-      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.1">版本说明和校验值<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a class="more" href="https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/tag/v3.0.2">版本说明和校验值<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
     </div>
     <img src="poster.webp?v=copper" width="1600" height="1000" loading="lazy" alt="">
   </section>

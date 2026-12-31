@@ -6,7 +6,7 @@
 
 **가장 엄격한 에이전트 규칙.** 답은 클라이언트에서 고른 모델이 합니다. Apex Dispatch는 메시지마다 난이도를 매기고 다른 회사 모델 1~4개에게 먼저 보여 줍니다. 한 번 설치하면 알아서 작동합니다.
 
-**[↓ Windows용 3.0.1 다운로드](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.1/Apex-Dispatch-3.0.1-Windows-x64.zip)** · [웹사이트](https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html) · [한 번에 설정](https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html#paste)
+**[↓ Windows용 3.0.2 다운로드](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases/download/v3.0.2/Apex-Dispatch-3.0.2-Windows-x64.zip)** · [웹사이트](https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html) · [한 번에 설정](https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html#paste)
 
 [![답은 내 모델이, 검토는 다른 모델이.](docs/cover.png)](https://j0912hq7-labs.github.io/Apex-Dispatch/ko.html)
 
@@ -86,5 +86,6 @@ Gemini CLI의 개인 Google 계정 로그인은 Google이 중단했습니다. An
 - 로컬 검사는 흔한 형태의 키와 비밀번호를 막지만 모든 형태를 알아보지는 못합니다. 진짜 비밀은 대화에 쓰지 마세요.
 - 다른 답은 각 회사의 서비스에서 옵니다. 구독 한도를 넘겼을 때의 규칙은 각 회사가 정합니다.
 - OpenAI는 일부 플랫폼 API 키를 Codex에서 쓰지 못하게 합니다. 그래서 라우팅 그룹의 GPT는 ChatGPT 로그인으로 보내고, 거기에 없는 모델은 Codex에서만 멈춥니다.
+- Magpie에서 클라이언트에 라우팅 그룹을 지정하는 것은 선택입니다. 지정하지 않아도 메시지마다 작동합니다. ChatGPT, Codex, Grok Build CLI는 지정해도 내 계정이 그대로입니다. Claude Code는 지정한 뒤 관리자에서 接回账号(계정 되돌리기)를 누르세요. Claude 데스크톱과 Antigravity에는 지정하지 마세요. 게이트웨이가 내 계정 자리를 차지합니다. 이미 지정했다면 Magpie에서 연결을 끊고 다시 열면 돌아옵니다.
 
 [릴리스 노트와 체크섬](https://github.com/j0912hq7-Labs/Apex-Dispatch/releases) · [의견 보내기](https://github.com/j0912hq7-Labs/Apex-Dispatch/issues) · [작업 모음](https://j0912hq7-labs.github.io/j0912hq7-Labs/ko.html) · [출처와 라이선스](NOTICE.md)
